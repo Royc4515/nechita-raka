@@ -103,6 +103,10 @@ window.SITE_EN = {
   ],
   content: [
     [`להרשמה`, `Register`],
+    [`מבפנים: איך נראה שבוע הסדנאות של שנה ג'`, `From the inside: what the year-3 workshop week looks like`],
+    [`רועי כרמלי, שבנה את האתר הזה, כתב בלינקדאין על סדנת ה-BCI: בונים מכשיר מדידה, מתכננים ניסוי, מתכנתים אותו עם כלי AI ומנתחים את הנתונים. ככה זה ייראה גם אצלכם בשנה ג'.`, `Roy Carmelli, who built this site, wrote on LinkedIn about the BCI workshop: you build a measuring device, design an experiment, program it with AI tools and analyze the data. That's what it will look like for you in year 3.`],
+    [`לפוסט בלינקדאין`, `Read the LinkedIn post`],
+    [`איך זה נראה מבפנים (לינקדאין)`, `What it looks like from the inside (LinkedIn)`],
     [`האקתון אבטחת סוכני AI ב-13.12, פתוח גם לסטודנטים למדעי המוח`, `AI agent security hackathon on 13.12, open to brain sciences students too`],
     [`ההאקתון של המחלקה למדעי המחשב פתוח לכל סטודנטי המדעים, כולל מדעי החיים. בבניין מדעי המחשב, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius.`, `The Computer Science department's hackathon is open to all science students, life sciences included. In the Computer Science building, 9:30 to 15:00, free, with mentors from Red Hat and Nebius.`],
     [`האקתון אבטחת סוכני AI, פתוח גם לסטודנטים למדעי המוח`, `AI agent security hackathon, open to brain sciences students too`],
