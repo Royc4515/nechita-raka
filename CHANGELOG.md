@@ -8,6 +8,10 @@ Notable changes, newest first. The project ships continuously from `main` (no ve
 
 - Roy's central dashboard (ops-hub) can read the admin stats: `GET /api/admin/stats` also accepts `Authorization: Bearer <OPS_HUB_TOKEN>` (at least 32 characters; unset means off). The token opens nothing else: sign-in and every write still need the admin's Google session.
 
+### Changed
+
+- The site's own weekly email no longer runs: its cron is removed from `vercel.json`. Roy gets one combined weekly report from Ops Hub, which reads this site's stats (including clicked links, Google queries and chat topics). `/api/cron/weekly` stays, so the email can be turned back on by restoring the cron line. The Search Console cron stays: the dashboard and Ops Hub read its data.
+
 ### Fixed
 
 - Removed the "Lemida Video Finder" item from Tools and perks: its GitHub repository was deleted or made private, so the link led to a 404.
