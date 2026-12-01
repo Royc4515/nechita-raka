@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { exportJWK, generateKeyPair, createLocalJWKSet, SignJWT } from "jose";
-import { adminFromGoogleToken, adminFromRequest, createSession, readAdminConfig, readCookie, sessionCookie } from "../_lib/admin/auth.js";
+import { adminFromGoogleToken, adminFromRequest, createSession, opsFromRequest, readAdminConfig, readCookie, sessionCookie } from "../_lib/admin/auth.js";
 import { handleSession, handleStats } from "../_lib/admin/handler.js";
 import { buildReport, parseRange, toCsv } from "../_lib/admin/report.js";
 import { handleChat } from "../_lib/chat/handler.js";
@@ -361,6 +361,38 @@ test("stats are for signed-in admins only, as JSON or CSV", async () => {
   assert.equal((await handleStats(await withSession(`${SITE}/api/admin/stats?from=2026-10-21&to=2026-10-20`), adminDeps())).status, 400);
   const down = adminDeps({ store: { read: async () => { throw new Error("down"); } } });
   assert.equal((await handleStats(await withSession(url), down)).status, 503);
+});
+
+test("ops-hub reads stats with its bearer token, and only stats", async () => {
+  const token = "o".repeat(40);
+  const config = readAdminConfig({ ...ENV, OPS_HUB_TOKEN: token });
+  const url = `${SITE}/api/admin/stats?from=2026-10-19&to=2026-10-20`;
+  const bearer = (t) => new Request(url, { headers: { authorization: `Bearer ${t}` } });
+  assert.equal(opsFromRequest(bearer(token), config), "ops-hub");
+  assert.equal(opsFromRequest(bearer("o".repeat(39)), config), null);
+  assert.equal(opsFromRequest(bearer(`${token}x`), config), null);
+  assert.equal(opsFromRequest(new Request(url), config), null);
+  assert.equal((await handleStats(bearer(token), adminDeps({ config }))).status, 200);
+  assert.equal((await handleStats(bearer("wrong"), adminDeps({ config }))).status, 401);
+  // unset or short token: the door stays shut, even for an empty bearer
+  assert.equal(readAdminConfig({ ...ENV, OPS_HUB_TOKEN: "short" }).opsToken, null);
+  assert.equal((await handleStats(bearer(""), adminDeps())).status, 401);
+  // the prefix is required, its case is not; whitespace-only config is off
+  assert.equal(opsFromRequest(new Request(url, { headers: { authorization: token } }), config), null);
+  assert.equal(opsFromRequest(new Request(url, { headers: { authorization: `bearer ${token}` } }), config), "ops-hub");
+  assert.equal(opsFromRequest(new Request(url, { headers: { authorization: `BEARER ${token}` } }), config), "ops-hub");
+  assert.equal(readAdminConfig({ ...ENV, OPS_HUB_TOKEN: " ".repeat(40) }).opsToken, null);
+  const csv = await handleStats(new Request(`${url}&format=csv`, { headers: { authorization: `Bearer ${token}` } }), adminDeps({ config }));
+  assert.equal(csv.status, 200);
+  const status = await handleSession(new Request(`${SITE}/api/admin/session`, { headers: { authorization: `Bearer ${token}` } }), adminDeps({ config }));
+  assert.equal((await status.json()).signedIn, false);
+  // the token never opens a session
+  const post = new Request(`${SITE}/api/admin/session`, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: SITE, authorization: `Bearer ${token}` },
+    body: JSON.stringify({ credential: "nope" }),
+  });
+  assert.equal((await handleSession(post, adminDeps({ config }))).status, 403);
 });
 
 // ---------- report ----------

@@ -4,6 +4,10 @@ Notable changes, newest first. The project ships continuously from `main` (no ve
 
 ## Unreleased
 
+### Added
+
+- Roy's central dashboard (ops-hub) can read the admin stats: `GET /api/admin/stats` also accepts `Authorization: Bearer <OPS_HUB_TOKEN>` (at least 32 characters; unset means off). The token opens nothing else: sign-in and every write still need the admin's Google session.
+
 ### Fixed
 
 - Removed the "Lemida Video Finder" item from Tools and perks: its GitHub repository was deleted or made private, so the link led to a 404.

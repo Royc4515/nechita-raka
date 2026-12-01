@@ -4,7 +4,7 @@
  * an httpOnly cookie, signed with ADMIN_SESSION_SECRET, or, when that isn't set, with a key derived
  * from the chat's CHAT_SALT (so there is one secret less to keep; changing either signs everyone out).
  */
-import { createHmac } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { createRemoteJWKSet, jwtVerify, SignJWT } from "jose";
 
 /** Shorter than ADMIN_SESSION_SECRET would make the session tokens guessable. */
@@ -33,7 +33,26 @@ export function readAdminConfig(env = process.env) {
     .map((e) => e.trim().toLowerCase())
     .filter((e) => EMAIL.test(e));
   if (!googleClientId || !databaseUrl || !emails.length || !secret || secret.length < MIN_SECRET_LENGTH) return null;
-  return { googleClientId, admins: new Set(emails), sessionKey: new TextEncoder().encode(secret), databaseUrl };
+  // Roy's central dashboard (ops-hub) reads the same stats with this token; shorter than 32 = off
+  const ops = env.OPS_HUB_TOKEN?.trim();
+  const opsToken = ops && ops.length >= MIN_SECRET_LENGTH ? ops : null;
+  return { googleClientId, admins: new Set(emails), sessionKey: new TextEncoder().encode(secret), databaseUrl, opsToken };
+}
+
+/**
+ * "ops-hub" when the request carries `Authorization: Bearer <OPS_HUB_TOKEN>`, else null. A server's
+ * read-only key for GET /api/admin/stats, so the central dashboard needs no Google sign-in; it opens
+ * nothing else (sessions and every write still need the admin's cookie).
+ */
+export function opsFromRequest(request, config) {
+  if (!config?.opsToken) return null;
+  const match = /^Bearer\s+(\S+)$/i.exec(request.headers.get("authorization") ?? "");
+  if (!match) return null;
+  const given = match[1];
+  const a = Buffer.from(given);
+  const b = Buffer.from(config.opsToken);
+  // don't touch / timingSafeEqual throws on different lengths; the length check leaks only the length
+  return a.length === b.length && timingSafeEqual(a, b) ? "ops-hub" : null;
 }
 
 let googleKeys = null;
