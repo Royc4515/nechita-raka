@@ -87,3 +87,17 @@ DESCRIPTION:שעת הסיום משוערת. מקור: gondabrain.biu.ac.il/
  node/578
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:agentic-hackathon-20261213@{uidDomain}
+DTSTAMP:20261201T120000Z
+DTSTART:20261213T073000Z
+DTEND:20261213T130000Z
+SUMMARY:האקתון אבטחת סוכני AI\, פתוח גם לסטודנ
+ טים למדעי המוח
+LOCATION:בניין מדעי המחשב
+DESCRIPTION:בחינם\, עם Red Hat ו-Nebius. פיתוח בצוותים 
+ עד 22.12 ואירוע סיום ב-30.12. הרשמה: https://wkf.ms/3XP8
+ UXy
+URL:https://wkf.ms/3XP8UXy
+TRANSP:OPAQUE
+END:VEVENT
