@@ -49,7 +49,7 @@ Key features:
 - **English mode, dark mode, installable**: a full English toggle, light and dark themes, and a PWA manifest for the home screen.
 - **Search engines and AI crawlers**: every page is prerendered with JSON-LD, plus `sitemap.xml` and `llms.txt`.
 - **Respectful by design**: no tracking cookies, no stored IP addresses or chat text; WhatsApp links are hidden from scrapers in every published file. The site closes itself for Shabbat and changes its look on holidays and memorial days.
-- **Private dashboard**: anonymous daily counters, searches that found nothing, Google Search Console data and a weekly email, behind Google sign-in.
+- **Private dashboard**: anonymous daily counters, searches that found nothing, Google Search Console data, behind Google sign-in. The weekly email comes from Roy's central dashboard (Ops Hub), which reads these stats; the site's own weekly cron is off.
 
 ## Tech stack
 
@@ -177,7 +177,7 @@ The static site needs no configuration. The server reads its settings from Verce
 | Faculty | `FACULTY` (`cs` by default, `neuro`) |
 | Chat | `GROQ_API_KEY`, `DATABASE_URL`, `CHAT_SALT` (all required), optional caps and models |
 | Dashboard | `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, optional `ADMIN_SESSION_SECRET` |
-| Weekly email | `RESEND_API_KEY`, optional `REPORT_EMAIL`, `REPORT_FROM`, `CRON_SECRET` |
+| Weekly email (off; Ops Hub sends it) | `RESEND_API_KEY`, optional `REPORT_EMAIL`, `REPORT_FROM`, `CRON_SECRET` |
 | Search Console | `GCP_*` Workload Identity settings and `GSC_SITE_URL` |
 
 The full setup, in Hebrew, is in [docs/EDITING.md](docs/EDITING.md).

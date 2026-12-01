@@ -8,7 +8,7 @@ You are the orchestrator (the "President"). This session is the orchestrator; do
 ## Inputs
 
 1. `management/ROADMAP.md`, `management/BACKLOG.md`, `management/DECISIONS.md`, the latest file in `management/meetings/`.
-2. The weekly report: the text Roy pasted with `/board`, or the newest file in `management/reports/` if one exists. Without either, say so and run the meeting on the calendar and the backlog alone.
+2. The weekly report: the text Roy pasted with `/board` (the נחיתה רכה sections of the Ops Hub weekly email), or the newest file in `management/reports/` if one exists. Without either, say so and run the meeting on the calendar and the backlog alone.
 3. The calendar for the next 14 days from `data.js` (`calendar.events`, dates as `YYYY-MM-DD`), and from `faculties/*/data.js` once the content is split.
 
 ## Steps
