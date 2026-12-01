@@ -2,7 +2,7 @@ import { getKnowledge } from "../chat/knowledge.js";
 import { errors, isSameOriginWrite, json, readJsonObject } from "../http.js";
 import { getCatalog } from "../stats/catalog.js";
 import { statsStoreFor } from "../stats/store.js";
-import { adminFromGoogleToken, adminFromRequest, createSession, readAdminConfig, sessionCookie } from "./auth.js";
+import { adminFromGoogleToken, adminFromRequest, createSession, opsFromRequest, readAdminConfig, sessionCookie } from "./auth.js";
 import { calendarEvents, insights, isComparable, previousRange } from "./insights.js";
 import { buildReport, parseRange, toCsv } from "./report.js";
 
@@ -55,12 +55,13 @@ export async function handleSession(request, deps) {
 /**
  * GET /api/admin/stats?from=YYYY-MM-DD&to=YYYY-MM-DD[&format=csv]
  *   -> the report (see report.js) with the previous period's totals, the calendar events in the
- *      range and a few insights (insights.js); or the raw counters as a CSV download. Admins only.
+ *      range and a few insights (insights.js); or the raw counters as a CSV download. Admins only,
+ *      or Roy's central dashboard (ops-hub) with its bearer token (auth.js opsFromRequest).
  */
 export async function handleStats(request, deps) {
   const { config } = deps;
   if (!config) return errors.notConfigured();
-  if (!(await adminFromRequest(request, config, deps.now()))) return json({ error: "signed_out" }, 401);
+  if (!(await adminFromRequest(request, config, deps.now())) && !opsFromRequest(request, config)) return json({ error: "signed_out" }, 401);
   const params = new URL(request.url).searchParams;
   const range = parseRange(params);
   if (!range) return errors.badRequest("invalid_range");
