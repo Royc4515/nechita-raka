@@ -2182,6 +2182,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
           el("p", { class: "notice-links" },
             n.guide ? el("a", { class: "ev-guide", href: guideHref(n.guide), text: tr("לכל הפרטים ←") }) : null,
             n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ←` }) : null,
+            // The poster the organizers sent around (shared/posters/, copied to assets/posters/ by the build).
+            n.poster && /^[a-z0-9-]+\.(jpg|png|webp)$/.test(n.poster) ? el("a", { class: "ev-guide", href: `./assets/posters/${n.poster}`, target: "_blank", rel: "noopener", text: tr("לפוסטר האירוע ←") }) : null,
             noticeShare(n)))));
   }
   // Shares /notice-<id> (its link preview carries the notice's own title, text and image) with a ready message:

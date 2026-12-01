@@ -109,6 +109,7 @@ window.SITE_EN = {
     [`שלחו מזל טוב בוואטסאפ 🎂`, `Send a WhatsApp birthday wish 🎂`],
     [`איך מתכוננים ←`, `How to prepare →`],
     [`לכל הפרטים ←`, `Full details →`],
+    [`לפוסטר האירוע ←`, `Event poster →`],
     [`לכל הפרטים:`, `Full details:`],
     [`ההודעה הועתקה, אפשר להדביק`, `Message copied, ready to paste`],
     [`ההודעה והקישור הועתקו`, `Message and link copied`],

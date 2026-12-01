@@ -109,6 +109,11 @@ for (const notice of data.notices) {
     mkdirSync(`${OUT}/assets/notices`, { recursive: true });
     copyFileSync(image, `${OUT}/${noticeImagePath(notice.id)}`);
   }
+  // The event poster a notice links to, from shared/posters/ (check-data makes sure the file is there).
+  if (notice.poster) {
+    mkdirSync(`${OUT}/assets/posters`, { recursive: true });
+    copyFileSync(`shared/posters/${notice.poster}`, `${OUT}/assets/posters/${notice.poster}`);
+  }
   writeFileSync(`${OUT}/${NOTICE_PREFIX}${notice.id}.html`, hideWhatsAppInHtml(noticePage(template, data, notice, updated, hasImage)));
 }
 writeFileSync(`${OUT}/sitemap.xml`, sitemapXml(data, updated));

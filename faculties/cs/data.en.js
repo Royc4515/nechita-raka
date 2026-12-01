@@ -65,7 +65,7 @@ window.SITE_EN = {
   content: [
     // Moved from shared/data.en.js: the translations of texts only CS has (faculty PR 6g).
     [`האקתון אבטחת סוכני AI ב-13.12, ההרשמה פתוחה`, `AI agent security hackathon on 13.12, registration is open`],
-    [`בבניין 503, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius. אחריו פיתוח בצוותים עד 22.12 ואירוע סיום במשרדי Red Hat ב-30.12.`, `In building 503, 9:30 to 15:00, free, with mentors from Red Hat and Nebius. Then team development until 22.12 and a closing event at Red Hat's offices on 30.12.`],
+    [`בבניין 503, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius. אחריו פיתוח בצוותים עד 22.12 ואירוע סיום במשרדי Red Hat ב-30.12.`, `In building 503, 9:30 to 15:00, free, with mentors from Red Hat and Nebius. Then team development until 22.12 and a closing event at Red Hat's offices on 30.12.`],
     [`להרשמה`, `Register`],
     [`איך מוצאים בניין וכיתה, איפה המחלקה והמזכירות, ואיך מנווטים בקמפוס הגדול.`, `How to find a building and classroom, where the department and its office are, and how to navigate the big campus.`],
     [`לאן פונים בשאלה אקדמית ולאן בבעיה טכנית.`, `Where to turn with an academic question and where with a technical problem.`],
