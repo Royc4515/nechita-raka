@@ -4,7 +4,7 @@ Date: 25.11.2026. Branch: `chore/repo-polish`. Based on `main` at `f39d8c6`.
 
 ## 1. What the project is
 
-נחיתה רכה ("Soft Landing") is an independent student hub for first-year students at Bar-Ilan University: important links, WhatsApp groups, the academic calendar, step-by-step guides, a course browser built from the course catalog, and an FAQ. One codebase builds two sites, one per faculty (Computer Science and Brain Sciences), each with its own content, colors and a pair of mascots that answer questions in an AI chat. Content lives in plain JavaScript data files that can be edited from the GitHub web UI on a phone; a build step validates the content, runs the tests and prerenders static HTML for search engines. A small Vercel serverless backend runs the chat, anonymous usage counters, a private admin dashboard and two daily cron jobs.
+נחיתה רכה ("Soft Landing") is an independent student hub for first-year students at Bar-Ilan University: important links, WhatsApp groups, the academic calendar, step-by-step guides, a course browser built from the course catalog, and an FAQ. One codebase builds two sites, one per faculty (Computer Science and Brain Sciences), each with its own content, colors and a pair of mascots that answer questions in an AI chat. Content lives in plain JavaScript data files that can be edited from the GitHub web UI on a phone; a build step validates the content, runs the tests and prerenders static HTML for search engines. A small Vercel serverless backend runs the chat, anonymous usage counters, a private admin dashboard and one daily cron job (Search Console; the weekly email moved to Ops Hub on 2026-12-01).
 
 ## 2. Architecture
 
@@ -26,7 +26,7 @@ flowchart LR
   DB[("Neon Postgres<br/>counters, chat limits")]
   LLM["Groq LLM API"]
   GSC["Google Search Console"]
-  MAIL["Resend (weekly email)"]
+  MAIL["Resend (weekly email, cron off)"]
   GH["GitHub Pages<br/>redirect/ only"]
 
   S --> C
