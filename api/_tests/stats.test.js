@@ -377,6 +377,15 @@ test("ops-hub reads stats with its bearer token, and only stats", async () => {
   // unset or short token: the door stays shut, even for an empty bearer
   assert.equal(readAdminConfig({ ...ENV, OPS_HUB_TOKEN: "short" }).opsToken, null);
   assert.equal((await handleStats(bearer(""), adminDeps())).status, 401);
+  // the prefix is required, its case is not; whitespace-only config is off
+  assert.equal(opsFromRequest(new Request(url, { headers: { authorization: token } }), config), null);
+  assert.equal(opsFromRequest(new Request(url, { headers: { authorization: `bearer ${token}` } }), config), "ops-hub");
+  assert.equal(opsFromRequest(new Request(url, { headers: { authorization: `BEARER ${token}` } }), config), "ops-hub");
+  assert.equal(readAdminConfig({ ...ENV, OPS_HUB_TOKEN: " ".repeat(40) }).opsToken, null);
+  const csv = await handleStats(new Request(`${url}&format=csv`, { headers: { authorization: `Bearer ${token}` } }), adminDeps({ config }));
+  assert.equal(csv.status, 200);
+  const status = await handleSession(new Request(`${SITE}/api/admin/session`, { headers: { authorization: `Bearer ${token}` } }), adminDeps({ config }));
+  assert.equal((await status.json()).signedIn, false);
   // the token never opens a session
   const post = new Request(`${SITE}/api/admin/session`, {
     method: "POST",

@@ -46,7 +46,9 @@ export function readAdminConfig(env = process.env) {
  */
 export function opsFromRequest(request, config) {
   if (!config?.opsToken) return null;
-  const given = (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const match = /^Bearer\s+(\S+)$/i.exec(request.headers.get("authorization") ?? "");
+  if (!match) return null;
+  const given = match[1];
   const a = Buffer.from(given);
   const b = Buffer.from(config.opsToken);
   // don't touch / timingSafeEqual throws on different lengths; the length check leaks only the length
