@@ -102,6 +102,11 @@ window.SITE_EN = {
     [`נוי ורון הם AI: תאריכים וכללים כדאי לבדוק במקור הרשמי. עד 15 שאלות ביום, והשיחה לא נשמרת בשרת.`, `Noi and Ron are AI: check dates and rules against the official source. Up to 15 questions a day, and the chat isn't saved on the server.`],
   ],
   content: [
+    [`להרשמה`, `Register`],
+    [`האקתון אבטחת סוכני AI ב-13.12, פתוח גם לסטודנטים למדעי המוח`, `AI agent security hackathon on 13.12, open to brain sciences students too`],
+    [`ההאקתון של המחלקה למדעי המחשב פתוח לכל סטודנטי המדעים, כולל מדעי החיים. בבניין מדעי המחשב, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius.`, `The Computer Science department's hackathon is open to all science students, life sciences included. In the Computer Science building, 9:30 to 15:00, free, with mentors from Red Hat and Nebius.`],
+    [`האקתון אבטחת סוכני AI, פתוח גם לסטודנטים למדעי המוח`, `AI agent security hackathon, open to brain sciences students too`],
+    [`בבניין מדעי המחשב, עד 15:00. בחינם, עם Red Hat ו-Nebius. פיתוח בצוותים עד 22.12 ואירוע סיום ב-30.12`, `In the Computer Science building, until 15:00. Free, with Red Hat and Nebius. Team development until 22.12 and a closing event on 30.12`],
     [`פטור מקורס בחירה (מתשפ"ה): על קורס שנלמד במוסד אקדמי מוכר אחר, עד 2 קורסי בחירה בחד-חוגי ועד 1 בדו-חוגי. מבקשים אישור מראש (לא ניתן בדיעבד), הסילבוס צריך להראות נגיעה ישירה למוח, הציון 80 לפחות, ולא על סמך סמינר או סמינריון.`, `Elective exemption (since 2024-25): for a course taken at another recognized academic institution, up to 2 electives in the single major and 1 in a double major. Ask for approval in advance (not retroactively); the syllabus must relate directly to the brain, the grade must be 80 or more, and a seminar doesn't count.`],
     [`הסמינר השבועי של המרכז, בימי שני ב-14:00 בבניין 901, קומה 1, חדר 101: 30.11, 14.12, 21.12 ו-4.1. המרכז מזמין להגיע ולהביא חברים`, `The center's weekly seminar, on Mondays at 14:00 in building 901, floor 1, room 101: 30.11, 14.12, 21.12 and 4.1. The center invites you to come and bring friends`],
     [`הסמינר המחלקתי של המרכז לחקר המוח`, `The brain research center's department seminar`],

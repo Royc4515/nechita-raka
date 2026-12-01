@@ -16,6 +16,14 @@ window.SITE_DATA = {
   // הודעות חשובות בראש הדף, באותו פורמט כמו ב-shared/data.js (ההסבר שם).
   notices: [
     {
+      id: `agentic-hackathon-5787`,
+      from: `2026-12-01`,
+      until: `2026-12-13`,
+      title: `האקתון אבטחת סוכני AI ב-13.12, ההרשמה פתוחה`,
+      text: `בבניין 503, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius. אחריו פיתוח בצוותים עד 22.12 ואירוע סיום במשרדי Red Hat ב-30.12.`,
+      link: { label: `להרשמה`, url: `https://wkf.ms/3XP8UXy` },
+    },
+    {
       id: `cs-reserves-tutoring-5787`,
       from: `2026-11-24`,
       until: `2026-12-08`,

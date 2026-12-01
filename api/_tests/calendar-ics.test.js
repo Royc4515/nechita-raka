@@ -28,7 +28,7 @@ test("the neuro calendar file has its own name and producer, the university's da
   const ics = loadIcs(neuro);
   assert.match(ics, /PRODID:-\/\/BIU Brain Sciences\/\//);
   assert.match(ics.replaceAll("\r\n ", ""), /X-WR-CALNAME:בר אילן - לוח אקדמי תשפ"ז\\, מדעי המוח/);
-  assert.equal(events(ics), 39, "the 31 university-wide events and neuro's own 8, none of CS's 20");
+  assert.equal(events(ics), 40, "the 31 university-wide events and neuro's own 9, none of CS's 20");
   assert.ok(!/BIU CS|biu-cs|exam-|cs-year-opening|בחינה:|למדעי המחשב|503|forms\.gle/.test(ics), "no CS wording in the neuro file");
   assert.ok(ics.includes("@biu-neuro-5787"), "UIDs carry the faculty's own suffix");
   assert.ok(!ics.includes("{uidDomain}"), "every placeholder is filled");
