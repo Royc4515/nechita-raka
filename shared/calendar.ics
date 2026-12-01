@@ -294,3 +294,27 @@ DESCRIPTION:מקס ואנה ווב והצומת עם ז'בוטינסקי.
  זרח
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:gate20-closed-20261130@{uidDomain}
+DTSTAMP:20261201T120000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:שער 20 (מוסיקה) נסגר\, נכנסים בשער קורט
+DESCRIPTION:ברגל\, מאחורי בניין 1004\, בין 6:30 ל-18:30\
+ , עד שייפתח שער מוסיקה החדש. מקור: מייל מנ
+ הל הסטודנטים מ-29.11.2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stanford-webinar-20261208@{uidDomain}
+DTSTAMP:20261201T120000Z
+DTSTART:20261208T170000Z
+DTEND:20261208T180000Z
+SUMMARY:וובינר: קיץ בסטנפורד לסטודנטים של בר-
+ אילן
+DESCRIPTION:8 שבועות בתוכנית המצטיינים הבינלאו
+ מית\, עם נקודות זכות ומלגות. פרטים: https://biui
+ nternational.com/wp-content/uploads/2026/11/BIU-x-Stanford-Summer-Session-
+ 2027.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
