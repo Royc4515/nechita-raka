@@ -53,7 +53,7 @@ window.SITE_DATA = {
   },
 
   // שורת "הכי שימושי": מזהים (id) של פריטים מהקטגוריות למטה
-  featured: [`inbar`, `lemida`, `cs-drive`, `wa-important`, `gemini`],
+  featured: [`inbar`, `lemida`, `cs-drive`, `wa-important`, `gemini`, `leet-for-berger`],
 
   // מדריכים, באותו פורמט כמו ב-shared/data.js (ההסבר על השדות שם).
   guides: [
