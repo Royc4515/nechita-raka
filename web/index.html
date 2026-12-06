@@ -1253,17 +1253,34 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     }
     return best;
   }
-  // 3 = whole word, 2 = start of a word (a Hebrew prefix letter is allowed before it), 1 = inside a word
+  // 3 = whole word, 2 = start of a word, 1 = inside a word. Behind a Hebrew prefix letter a word scores one
+  // less: "בשרת" may be "ב + שרת", but "משרת" is another word, and the two cannot be told apart.
+  // don't touch / "שרת" scoring 3 inside "משרת סטודנט" hid a real content gap (Ops Hub, week 29.11-5.12.2026)
   function wordHit(field, word) {
     let best = 0;
     for (let i = field.indexOf(word); i !== -1 && best < 3; i = field.indexOf(word, i + 1)) {
       const before = field[i - 1];
-      const starts = i === 0 || before === " " || (HEB_PREFIXES.includes(before) && (i === 1 || field[i - 2] === " "));
+      const prefixed = i > 0 && before !== " " && HEB_PREFIXES.includes(before) && (i === 1 || field[i - 2] === " ");
+      const starts = i === 0 || before === " " || prefixed;
       const end = i + word.length;
       const ends = end === field.length || field[end] === " ";
-      best = Math.max(best, starts ? (ends ? 3 : 2) : 1);
+      best = Math.max(best, starts ? (ends ? 3 : 2) - (prefixed ? 1 : 0) : 1);
     }
     return best;
+  }
+  // Whether a result matched a word as itself somewhere, not only behind a prefix letter or inside another
+  // word. A search whose results are all of the weak kind is counted as finding nothing, so the dashboard
+  // shows the gap. Only for counting: the results still show, ranked below the real matches.
+  // mode "all": every word must match strongly ("שרת האוניברסיטה" is still a miss); "any": one is enough.
+  function strongMatch(doc, query, mode) {
+    return query.required[mode === "all" ? "every" : "some"]((token) => formsOf(token).some(([option]) =>
+      ["t", "k", "b"].some((field) => {
+        const f = doc[field];
+        for (let i = f.indexOf(option); i !== -1; i = f.indexOf(option, i + 1)) {
+          if (i === 0 || f[i - 1] === " ") return true;
+        }
+        return false;
+      })));
   }
   // "במילואים" or "כשמפספסים" typed with one or two prefix letters: also the word without them (and its
   // synonyms), trusted less. Computed once per word typed.
@@ -2891,6 +2908,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       }
       let total;
       let ranked = null;
+      let courseCount = 0;
       clearTimeout(sortTimer);
       if (!active) {
         total = filterAll(null);
@@ -2899,7 +2917,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       } else {
         ranked = rankEntries(index, raw);
         // Close spellings of a course or a lecturer only when the site found nothing exact ("מייל" is not "מיכל").
-        const courseCount = renderCourseHits(raw, Boolean(ranked.fuzzy));
+        courseCount = renderCourseHits(raw, Boolean(ranked.fuzzy));
         // A lecturer's or a course's name matched every word: the site's partial matches would only be noise.
         if (ranked.mode === "any" && courseCount) ranked = { ...ranked, mode: "all", list: [] };
         total = filterAll(ranked.query, ranked.mode, ranked.fuzzy) + courseCount;
@@ -2913,8 +2931,13 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       else if (total && ranked.mode === "any") statusEl.replaceChildren(tr("לא נמצא משהו שמתאים לכל המילים. {results} שמתאימות לחלק מהן.", { results: resultsText(total) }));
       else statusEl.replaceChildren(resultsText(total));
       announce(active ? statusEl.textContent : "", ANNOUNCE_DELAY_MS);
-      // track.js counts the search a visitor settles on, and whether it found anything.
-      if (active && !fromAddress) window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: raw, results: total } }));
+      // track.js counts the search a visitor settles on, and whether it found anything: results that only match
+      // behind a prefix letter or inside another word ("שרת" in "משרת") count as nothing found.
+      if (active && !fromAddress) {
+        const weakOnly = total > 0 && courseCount === 0 && ranked.list.length > 0
+          && !ranked.fuzzy && !ranked.list.some((e) => strongMatch(e.doc, ranked.query, ranked.mode));
+        window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: raw, results: weakOnly ? 0 : total } }));
+      }
       // The strip appears when there is a lot to sift through, or when a birthday is among the results.
       const showHits = active && (total > TOP_HITS || ranked.list.slice(0, TOP_HITS).some((e) => e.birthday));
       if (showHits) renderTopHits(ranked.list);
