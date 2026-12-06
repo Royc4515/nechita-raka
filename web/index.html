@@ -1254,17 +1254,20 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     return best;
   }
   // 3 = whole word, 2 = start of a word, 1 = inside a word. Behind a Hebrew prefix letter a word scores one
-  // less: "בשרת" may be "ב + שרת", but "משרת" is another word, and the two cannot be told apart.
+  // less (but not behind ה, the article): "בשרת" may be "ב + שרת", but "משרת" is another word, and the two
+  // cannot be told apart.
   // don't touch / "שרת" scoring 3 inside "משרת סטודנט" hid a real content gap (Ops Hub, week 29.11-5.12.2026)
   function wordHit(field, word) {
     let best = 0;
     for (let i = field.indexOf(word); i !== -1 && best < 3; i = field.indexOf(word, i + 1)) {
       const before = field[i - 1];
       const prefixed = i > 0 && before !== " " && HEB_PREFIXES.includes(before) && (i === 1 || field[i - 2] === " ");
+      // ה before a noun is the article ("השאטל"), almost never another word: it keeps the full score
+      const weakPrefix = prefixed && before !== "ה";
       const starts = i === 0 || before === " " || prefixed;
       const end = i + word.length;
       const ends = end === field.length || field[end] === " ";
-      best = Math.max(best, starts ? (ends ? 3 : 2) - (prefixed ? 1 : 0) : 1);
+      best = Math.max(best, starts ? (ends ? 3 : 2) - (weakPrefix ? 1 : 0) : 1);
     }
     return best;
   }
@@ -1277,7 +1280,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       ["t", "k", "b"].some((field) => {
         const f = doc[field];
         for (let i = f.indexOf(option); i !== -1; i = f.indexOf(option, i + 1)) {
-          if (i === 0 || f[i - 1] === " ") return true;
+          if (i === 0 || f[i - 1] === " " || (f[i - 1] === "ה" && (i === 1 || f[i - 2] === " "))) return true;
         }
         return false;
       })));
