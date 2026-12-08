@@ -382,3 +382,15 @@ DESCRIPTION:מפגשים מקוונים עם מעסיקים. לסטודנט
 URL:https://sites.biu.ac.il/employability/page/career-spotlight
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:parking-refund-20261210@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:נסגר טופס הזיכוי על חנייה במחיר מלא
+DESCRIPTION:למי שרשום להנחה ב-IPI ושילם מחיר מלא.
+  אחרי זה פונים בטלפון לחברת החניונים. הטו
+ פס: https://forms.gle/ZtUor4bqGm5ujQtK6
+URL:https://forms.gle/ZtUor4bqGm5ujQtK6
+TRANSP:TRANSPARENT
+END:VEVENT

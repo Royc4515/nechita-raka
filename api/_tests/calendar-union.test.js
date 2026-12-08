@@ -24,7 +24,7 @@ test("CS shows the 21 CS events merged into the shared calendar, sorted by date;
   for (const events of [csEvents, neuroEvents]) {
     assert.deepEqual(events.map((e) => e.date), events.map((e) => e.date).sort(), "sorted by date");
   }
-  assert.ok(neuroEvents.every((e) => !/503|forms\.gle/.test(`${e.note || ""}${e.link ? e.link.url : ""}`)), "no CS room or form on neuro");
+  assert.ok(neuroEvents.every((e) => !/503|forms\.gle\/(?!ZtUor4bqGm5ujQtK6)/.test(`${e.note || ""}${e.link ? e.link.url : ""}`)), "no CS room or form on neuro (the parking refund form of 12.2026 is shared)");
 });
 
 test("the terms and the first events are the same on both builds (the university's year)", () => {
