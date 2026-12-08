@@ -318,3 +318,95 @@ DESCRIPTION:8 שבועות בתוכנית המצטיינים הבינלאו
  2027.pdf
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:hanukkah-dorms-20261209@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261209T151500Z
+DTEND:20261209T163000Z
+SUMMARY:הדלקת נר שישי של חנוכה במעונות\, עם שנ
+ יצל בחלה וסופגניות
+LOCATION:מעונות האזור הדרומי\, מתחם אילנות
+DESCRIPTION:לדיירי המעונות\, 10 ₪\, בהרשמה עד 24 ש
+ עות לפני. הרשמה: https://www.fomo-events.co/he/event/hbh3ugyb.
+  מקור: אגודת הסטודנטים
+URL:https://www.fomo-events.co/he/event/hbh3ugyb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kabbalat-shabbat-20261210@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261210T113000Z
+DTEND:20261210T120000Z
+SUMMARY:קבלת שבת חגיגית בקמפוס\, עם חלוקת סופ
+ גניות
+LOCATION:השדרה המרכזית (507)
+DESCRIPTION:מקור: התוכנייה של אגודת הסטודנטים 
+ לשבוע 6-12.12.2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:career-fair-tech-20261213@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261213T120000Z
+DTEND:20261213T180000Z
+SUMMARY:מפגשי זרקור וקריירה: חברות טכנולוגיה
+  ומדעי החיים
+DESCRIPTION:סשנים מקוונים של 30 דקות. נרשמים לכל
+  חברה בנפרד: NVIDIA\, רפאל\, מכבי\, לאומית\, Infini
+ tyLabs ועוד. לסטודנטים ולבוגרים. הרשמה: https://
+ www.biu-career-fair.com/
+URL:https://www.biu-career-fair.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hroom-phoenix-20261214@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261214T070000Z
+DTEND:20261214T110000Z
+SUMMARY:ראיונות עבודה בקמפוס עם הפניקס (HRoom)
+LOCATION:בניין 212\, קומה 1\, הספרייה למדעי החיים
+DESCRIPTION:תפקידים בטכנולוגיה\, דאטה\, פיננסים
+  ועוד. מביאים קורות חיים. הרשמה: https://bookings.
+ cloud.microsoft/book/HRoom_Phoenix@biu.ac.il/
+URL:https://bookings.cloud.microsoft/book/HRoom_Phoenix@biu.ac.il/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:exchange-info-20261223@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T170000Z
+SUMMARY:מפגש חשיפה בזום: סמסטר חילופים בחו"ל
+DESCRIPTION:ההרשמה לחילופים בסמסטר א' תשפ"ח נפת
+ חה. מלגות Erasmus+ או סיוע של עד 1\,500 דולר. ב-30.1
+ 2 מפגש באנגלית. הרשמה: https://us06web.zoom.us/meeting/reg
+ ister/GWMcN2G3S6KNz59AjcH_zA
+URL:https://us06web.zoom.us/meeting/register/GWMcN2G3S6KNz59AjcH_zA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:career-fair-all-20261227@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261227T120000Z
+DTEND:20261227T180000Z
+SUMMARY:מפגשי זרקור וקריירה: חברות רב-תחומיו
+ ת
+DESCRIPTION:סשנים מקוונים של 30 דקות. נרשמים לכל
+  חברה בנפרד: BDO\, קרדיטו\, מערך הדיגיטל הלא
+ ומי ועוד. לסטודנטים ולבוגרים. הרשמה: https://
+ www.biu-career-fair.com/
+URL:https://www.biu-career-fair.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:parking-refund-20261210@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:נסגר טופס הזיכוי על חנייה במחיר מלא
+DESCRIPTION:למי שרשום להנחה ב-IPI ושילם מחיר מלא.
+  אחרי זה פונים בטלפון לחברת החניונים. הטו
+ פס: https://forms.gle/ZtUor4bqGm5ujQtK6
+URL:https://forms.gle/ZtUor4bqGm5ujQtK6
+TRANSP:TRANSPARENT
+END:VEVENT

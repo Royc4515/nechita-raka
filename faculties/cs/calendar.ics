@@ -228,3 +228,16 @@ DESCRIPTION:טופס אחד לכל המלגות\, הפרסים ותוכני
 URL:https://cs.biu.ac.il/he/scholarships
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:cs-waze-20261222@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T180000Z
+SUMMARY:Waze בבר-אילן: מפגש 2 במצעד החברות המובי
+ לות
+DESCRIPTION:מפגש פתוח עם סמנכ"לית הטכנולוגיה ו
+ הפיתוח של Waze\, על AI וארכיטקטורה. בחינם\, מס
+ פר המקומות מוגבל. הרשמה: https://wkf.ms/48JYURN
+URL:https://wkf.ms/48JYURN
+TRANSP:OPAQUE
+END:VEVENT

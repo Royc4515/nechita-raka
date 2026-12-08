@@ -8,8 +8,8 @@ import { withCalendarFile } from "../../scripts/prerender.mjs";
 
 const { cs, neuro } = FACULTIES;
 // The sha256 of the CS biu-5787.ics: first the hand-written file this generator replaced (faculty PR 6g), updated on
-// 24.11.2026 for two university dates of the reservists' framework, the NVIDIA event, and the traffic changes of 25.11; on 1.12.2026 for the Gate 20 closure, the Stanford webinar, the CS hackathon and the CS scholarships deadline. A change here must be a deliberate content change.
-const CS_ICS_SHA256 = "e199ae4e7dd3d3673ad6977cb5247730d1d22f523b321ad56f5a230396ffac55";
+// 24.11.2026 for two university dates of the reservists' framework, the NVIDIA event, and the traffic changes of 25.11; on 1.12.2026 for the Gate 20 closure, the Stanford webinar, the CS hackathon and the CS scholarships deadline; on 8.12.2026 for the student union's Hanukkah events, the Gesher career events (the Waze meeting on CS, the two spotlight-and-career days for everyone) and the exchange info session and the parking refund deadline. A change here must be a deliberate content change.
+const CS_ICS_SHA256 = "958cd1854d0312a7d26bcb3134d7cc0643bcee3248dd119ebca107ab078a7d92";
 const sha = (text) => createHash("sha256").update(text, "utf8").digest("hex");
 const events = (ics) => ics.split("\r\n").filter((l) => l === "BEGIN:VEVENT").length;
 const block = (uid, extra = []) => ["BEGIN:VEVENT", `UID:${uid}`, ...extra, "END:VEVENT"].join("\r\n") + "\r\n";
@@ -19,7 +19,7 @@ const block = (uid, extra = []) => ["BEGIN:VEVENT", `UID:${uid}`, ...extra, "END
 test("the CS calendar file is byte-identical to the hand-written file it replaced", () => {
   const ics = loadIcs(cs);
   assert.equal(sha(ics), CS_ICS_SHA256);
-  assert.equal(events(ics), 51);
+  assert.equal(events(ics), 59);
   assert.ok(ics.startsWith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BIU CS Year 1//"), "CS keeps its producer name");
   assert.ok(ics.endsWith("END:VEVENT\r\nEND:VCALENDAR\r\n"));
 });
@@ -28,8 +28,8 @@ test("the neuro calendar file has its own name and producer, the university's da
   const ics = loadIcs(neuro);
   assert.match(ics, /PRODID:-\/\/BIU Brain Sciences\/\//);
   assert.match(ics.replaceAll("\r\n ", ""), /X-WR-CALNAME:בר אילן - לוח אקדמי תשפ"ז\\, מדעי המוח/);
-  assert.equal(events(ics), 40, "the 31 university-wide events and neuro's own 9, none of CS's 20");
-  assert.ok(!/BIU CS|biu-cs|exam-|cs-year-opening|בחינה:|למדעי המחשב|503|forms\.gle/.test(ics), "no CS wording in the neuro file");
+  assert.equal(events(ics), 47, "the 38 university-wide events and neuro's own 9, none of CS's 21");
+  assert.ok(!/BIU CS|biu-cs|exam-|cs-year-opening|בחינה:|למדעי המחשב|503|forms\.gle\/(?!ZtUor4bqGm5ujQtK6)/.test(ics), "no CS wording in the neuro file (the parking refund form is shared)");
   assert.ok(ics.includes("@biu-neuro-5787"), "UIDs carry the faculty's own suffix");
   assert.ok(!ics.includes("{uidDomain}"), "every placeholder is filled");
 });

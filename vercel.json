@@ -11,6 +11,9 @@
     "api/admin/*.js": { "includeFiles": "{shared/data.js,faculties/*/data.js,faculties/*/faculty.js,faculties/*/courses/*.json}", "maxDuration": 15 },
     "api/cron/*.js": { "includeFiles": "{shared/data.js,faculties/*/data.js,faculties/*/faculty.js,faculties/*/courses/*.json}", "maxDuration": 30 }
   },
+  "rewrites": [
+    { "source": "/notice-:id", "destination": "/" }
+  ],
   "crons": [
     { "path": "/api/cron/search-console", "schedule": "0 4 * * *" }
   ],
