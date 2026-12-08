@@ -679,12 +679,19 @@ footer { padding-block-end: 0; }
 .notice-text { flex: 1; min-inline-size: 0; }
 .notice-title { font-weight: 800; line-height: 1.35; }
 .notice-body { margin-block-start: 2px; font-size: var(--fs-meta); }
-/* A long notice shows two lines until "read more" opens it (renderNotices), so a few notices don't fill a phone screen. */
-.notice-body.is-folded { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-.notice-fold { min-block-size: 32px; padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-meta); font-weight: 700; text-decoration: underline; cursor: pointer; }
+/* A long notice shows two lines, its main link and the share icon until "read more" opens it (renderNotices): the poster and
+   the share button's text come with the rest, so a few notices don't fill a phone screen. */
+.notice.is-folded .notice-extra { display: none; }
+.notice.is-folded .notice-share { min-inline-size: 44px; padding-inline: var(--s2); }
+.notice.is-folded .notice-links { column-gap: var(--s2); }
+.notice.is-folded .notice-share-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.notice.is-folded .notice-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.notice-fold::after { content: " ▾"; content: " ▾" / ""; }
+.notice-fold[aria-expanded="true"]::after { content: " ▴"; content: " ▴" / ""; }
+.notice-fold { min-block-size: 44px; padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-meta); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .notice-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block-start: var(--s1, 4px); }
 .notice-links .ev-guide { margin: 0; }
-.notice-share { margin-inline-start: auto; min-block-size: 36px; padding-block: 4px; font-size: var(--fs-meta); }
+.notice-share { margin-inline-start: auto; min-block-size: 36px; padding-block: 4px; padding-inline: var(--s3); font-size: var(--fs-meta); }
 .special { position: relative; overflow: hidden; display: flex; align-items: center; gap: var(--s3); margin-block-end: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r); border: 1px solid color-mix(in srgb, var(--sp-a) 40%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--sp-a) 14%, var(--surface)), color-mix(in srgb, var(--sp-b) 18%, var(--surface))); }
 .special.tone-quiet, .special.tone-memorial { border-color: var(--border); background: var(--surface-2); }
 .special-icon { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--surface) 70%, transparent); font-size: 24px; line-height: 1; }
@@ -2197,13 +2204,14 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   }
   // A text longer than this shows its first two lines and a "read more" button; the notice opened from a shared link starts open.
   const NOTICE_FOLD_CHARS = 120;
+  // Returns the body and its fold button (null when the text is short); the button sits first in the links row, so it adds no line.
+  // The card starts with .is-folded, which clamps the body and hides the .notice-extra link (the poster) until it opens.
   function noticeBody(n) {
     const body = el("p", { class: "notice-body", id: `notice-body-${n.id}` }, bidiText(n.text));
-    if (n.text.length <= NOTICE_FOLD_CHARS || n.id === document.documentElement.dataset.notice) return [body];
-    body.classList.add("is-folded");
+    if (n.text.length <= NOTICE_FOLD_CHARS || n.id === document.documentElement.dataset.notice) return [body, null];
     const btn = el("button", { type: "button", class: "notice-fold", "aria-expanded": "false", "aria-controls": body.id, text: tr("להמשך קריאה") });
     btn.addEventListener("click", () => {
-      const folded = body.classList.toggle("is-folded");
+      const folded = btn.closest(".notice").classList.toggle("is-folded");
       btn.setAttribute("aria-expanded", String(!folded));
       btn.textContent = folded ? tr("להמשך קריאה") : tr("הצגת פחות");
     });
@@ -2211,17 +2219,18 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   }
   function noticeBanners(notices, today) {
     return (notices || []).filter((n) => n && n.title && n.text && parseDate(n.from) <= today && today <= parseDate(n.until))
-      .map((n) => el("div", { class: "notice", role: "status" },
+      .map((n) => { const [body, fold] = noticeBody(n); return el("div", { class: fold ? "notice is-folded" : "notice", role: "status" },
         el("span", { class: "notice-icon", "aria-hidden": "true", text: "📢" }),
         el("div", { class: "notice-text" },
           el("p", { class: "notice-title", text: n.title }),
-          ...noticeBody(n),
+          body,
           el("p", { class: "notice-links" },
+            fold,
             n.guide ? el("a", { class: "ev-guide", href: guideHref(n.guide), text: tr("לכל הפרטים ←") }) : null,
             n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ←` }) : null,
             // The poster the organizers sent around (shared/posters/, copied to assets/posters/ by the build).
-            n.poster && /^[a-z0-9-]+\.(jpg|png|webp)$/.test(n.poster) ? el("a", { class: "ev-guide", href: `./assets/posters/${n.poster}`, target: "_blank", rel: "noopener", text: tr("לפוסטר האירוע ←") }) : null,
-            noticeShare(n)))));
+            n.poster && /^[a-z0-9-]+\.(jpg|png|webp)$/.test(n.poster) ? el("a", { class: "ev-guide notice-extra", href: `./assets/posters/${n.poster}`, target: "_blank", rel: "noopener", text: tr("לפוסטר האירוע ←") }) : null,
+            noticeShare(n)))); });
   }
   // Shares /notice-<id> (its link preview carries the notice's own title, text and image) with a ready message:
   // the notice's `share` text when it has one, else 📢 title and text, then "for the details" and the link.
@@ -2230,8 +2239,10 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     const url = new URL(`./notice-${encodeURIComponent(n.id)}`, location.href).href;
     const message = `${n.share || `📢 ${n.title}\n${n.text}`}\n\n${tr("לכל הפרטים:")}`;
     const label = tr("שיתוף");
-    const btn = el("button", { type: "button", class: "btn notice-share", "aria-label": `${label}: ${n.title}` });
-    btn.append(iconLabel("network", label));
+    const btn = el("button", { type: "button", class: "btn notice-share", "aria-label": `${label}: ${n.title}`, title: label });
+    // The label is its own span so a folded card can show the icon alone (CSS); the aria-label names the button either way.
+    const idle = () => btn.replaceChildren(iconNode("network"), el("span", { class: "notice-share-label", text: label }));
+    idle();
     btn.addEventListener("click", async () => {
       if (typeof navigator.share === "function") {
         try { await navigator.share({ title: n.title, text: message, url }); return; } catch (err) {
@@ -2239,7 +2250,11 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
         }
       }
       const ok = await copyText(`${message}\n${url}`);
-      flashButton(btn, ok, "network", label, tr("ההודעה הועתקה, אפשר להדביק"));
+      // Like flashButton, but it comes back to the icon-and-span form.
+      btn.replaceChildren(iconLabel(ok ? "check" : "network", ok ? tr("ההודעה הועתקה, אפשר להדביק") : tr("לא הצליח")));
+      btn.classList.toggle("is-done", ok);
+      clearTimeout(btn._timer);
+      btn._timer = setTimeout(() => { idle(); btn.classList.remove("is-done"); }, COPY_RESET_MS);
       announce(ok ? tr("ההודעה והקישור הועתקו") : tr("ההעתקה נכשלה"));
     });
     return btn;
