@@ -679,10 +679,15 @@ footer { padding-block-end: 0; }
 .notice-text { flex: 1; min-inline-size: 0; }
 .notice-title { font-weight: 800; line-height: 1.35; }
 .notice-body { margin-block-start: 2px; font-size: var(--fs-meta); }
-/* A long notice shows two lines and its main link until "read more" opens it (renderNotices): the poster and the share button
-   come with the rest, so a few notices don't fill a phone screen. */
+/* A long notice shows two lines, its main link and the share icon until "read more" opens it (renderNotices): the poster and
+   the share button's text come with the rest, so a few notices don't fill a phone screen. */
 .notice.is-folded .notice-extra { display: none; }
+.notice.is-folded .notice-share { min-inline-size: 44px; padding-inline: var(--s2); }
+.notice.is-folded .notice-links { column-gap: var(--s2); }
+.notice.is-folded .notice-share-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .notice.is-folded .notice-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.notice-fold::after { content: " ▾"; content: " ▾" / ""; }
+.notice-fold[aria-expanded="true"]::after { content: " ▴"; content: " ▴" / ""; }
 .notice-fold { min-block-size: 44px; padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-meta); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .notice-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block-start: var(--s1, 4px); }
 .notice-links .ev-guide { margin: 0; }
@@ -2200,7 +2205,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   // A text longer than this shows its first two lines and a "read more" button; the notice opened from a shared link starts open.
   const NOTICE_FOLD_CHARS = 120;
   // Returns the body and its fold button (null when the text is short); the button sits first in the links row, so it adds no line.
-  // The card starts with .is-folded, which clamps the body and hides the .notice-extra links (poster, share) until it opens.
+  // The card starts with .is-folded, which clamps the body and hides the .notice-extra link (the poster) until it opens.
   function noticeBody(n) {
     const body = el("p", { class: "notice-body", id: `notice-body-${n.id}` }, bidiText(n.text));
     if (n.text.length <= NOTICE_FOLD_CHARS || n.id === document.documentElement.dataset.notice) return [body, null];
@@ -2234,8 +2239,10 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     const url = new URL(`./notice-${encodeURIComponent(n.id)}`, location.href).href;
     const message = `${n.share || `📢 ${n.title}\n${n.text}`}\n\n${tr("לכל הפרטים:")}`;
     const label = tr("שיתוף");
-    const btn = el("button", { type: "button", class: "btn notice-share notice-extra", "aria-label": `${label}: ${n.title}` });
-    btn.append(iconLabel("network", label));
+    const btn = el("button", { type: "button", class: "btn notice-share", "aria-label": `${label}: ${n.title}`, title: label });
+    // The label is its own span so a folded card can show the icon alone (CSS); the aria-label names the button either way.
+    const idle = () => btn.replaceChildren(iconNode("network"), el("span", { class: "notice-share-label", text: label }));
+    idle();
     btn.addEventListener("click", async () => {
       if (typeof navigator.share === "function") {
         try { await navigator.share({ title: n.title, text: message, url }); return; } catch (err) {
@@ -2243,7 +2250,11 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
         }
       }
       const ok = await copyText(`${message}\n${url}`);
-      flashButton(btn, ok, "network", label, tr("ההודעה הועתקה, אפשר להדביק"));
+      // Like flashButton, but it comes back to the icon-and-span form.
+      btn.replaceChildren(iconLabel(ok ? "check" : "network", ok ? tr("ההודעה הועתקה, אפשר להדביק") : tr("לא הצליח")));
+      btn.classList.toggle("is-done", ok);
+      clearTimeout(btn._timer);
+      btn._timer = setTimeout(() => { idle(); btn.classList.remove("is-done"); }, COPY_RESET_MS);
       announce(ok ? tr("ההודעה והקישור הועתקו") : tr("ההעתקה נכשלה"));
     });
     return btn;
