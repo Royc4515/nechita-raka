@@ -466,10 +466,8 @@ window.SITE_EN = {
     [`בניין 901, קומה 1, חדר 101`, `Building 901, floor 1, room 101`],
     [`בניין 901 נפתח בטביעת אצבע רק בין 7:00 ל-19:00`, `Building 901 opens by fingerprint only between 7:00 and 19:00`],
     [`לפני או אחרי השעות האלה לא נכנסים. בעיה בבניין? מתקשרים לביטחון, 03-5317777, בכל שעה.`, `Before or after those hours you can't get in. A problem in the building? Call security, 03-5317777, any time.`],
-    [`פאנל בוגרים: מה עושים אחרי התואר? ב-2.12, 17:00`, `Alumni panel: what comes after the degree? On 2.12 at 17:00`],
-    [`לכל הסטודנטים למדעי המוח, במסגרת שבוע הסדנאות של שנה ג'.`, `For all brain sciences students, as part of the third-year workshop week.`],
-    [`חדש: LabFinder, אפליקציה למציאת מעבדה`, `New: LabFinder, an app for finding a lab`],
-    [`מחפשים מעבדה לפרקטיקום או להמשך? משרד התוכנית השיק אפליקציה שמרכזת את המעבדות של המרכז לחקר המוח.`, `Looking for a lab for the practicum or beyond? The program office launched an app that gathers the brain research center's labs.`],
-    [`ל-LabFinder`, `To LabFinder`],
+    [`יריד תעסוקה מקוון לכל התחומים ב-27.12, וראיונות בקמפוס ב-14.12`, `An online career fair for all fields on 27.12, and interviews on campus on 14.12`],
+    [`מרכז גשר אקדמיה-תעסוקה מזמין לסטודנטים מכל התחומים: ב-14.12 בין 9:00 ל-13:00 ראיונות עבודה עם הפניקס בבניין 212, וב-27.12 בין 14:00 ל-20:00 יריד מקוון עם מעסיקים. בחינם.`, `The Gesher academia-employment center invites students from all fields: on 14.12, 9:00 to 13:00, job interviews with Phoenix in building 212, and on 27.12, 14:00 to 20:00, an online fair with employers. Free.`],
+    [`לפרטים`, `Details`],
   ],
 };
