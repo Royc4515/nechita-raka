@@ -345,6 +345,20 @@ DESCRIPTION:מקור: התוכנייה של אגודת הסטודנטים
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:career-fair-tech-20261213@{uidDomain}
+DTSTAMP:20261208T120000Z
+DTSTART:20261213T120000Z
+DTEND:20261213T180000Z
+SUMMARY:מפגשי זרקור וקריירה: חברות טכנולוגיה
+  ומדעי החיים
+DESCRIPTION:סשנים מקוונים של 30 דקות. נרשמים לכל
+  חברה בנפרד: NVIDIA\, רפאל\, מכבי\, לאומית\, Infini
+ tyLabs ועוד. לסטודנטים ולבוגרים. הרשמה: https://
+ www.biu-career-fair.com/
+URL:https://www.biu-career-fair.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:hroom-phoenix-20261214@{uidDomain}
 DTSTAMP:20261208T120000Z
 DTSTART:20261214T070000Z
@@ -375,11 +389,13 @@ UID:career-fair-all-20261227@{uidDomain}
 DTSTAMP:20261208T120000Z
 DTSTART:20261227T120000Z
 DTEND:20261227T180000Z
-SUMMARY:יריד תעסוקה מקוון לכל התחומים
-DESCRIPTION:מפגשים מקוונים עם מעסיקים. לסטודנט
- ים ולבוגרים\, בחינם. פרטים: https://sites.biu.ac.il/em
- ployability/page/career-spotlight
-URL:https://sites.biu.ac.il/employability/page/career-spotlight
+SUMMARY:מפגשי זרקור וקריירה: חברות רב-תחומיו
+ ת
+DESCRIPTION:סשנים מקוונים של 30 דקות. נרשמים לכל
+  חברה בנפרד: BDO\, קרדיטו\, מערך הדיגיטל הלא
+ ומי ועוד. לסטודנטים ולבוגרים. הרשמה: https://
+ www.biu-career-fair.com/
+URL:https://www.biu-career-fair.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

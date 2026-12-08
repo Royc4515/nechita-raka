@@ -229,18 +229,6 @@ URL:https://cs.biu.ac.il/he/scholarships
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cs-career-fair-tech-20261213@{uidDomain}
-DTSTAMP:20261208T120000Z
-DTSTART:20261213T120000Z
-DTEND:20261213T180000Z
-SUMMARY:יריד תעסוקה מקוון לחברות טכנולוגיה
-DESCRIPTION:מפגשים מקוונים עם חברות הייטק. לסט
- ודנטים ולבוגרים\, בחינם. פרטים: https://sites.biu.
- ac.il/employability/page/career-spotlight
-URL:https://sites.biu.ac.il/employability/page/career-spotlight
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cs-waze-20261222@{uidDomain}
 DTSTAMP:20261208T120000Z
 DTSTART:20261222T160000Z

@@ -466,8 +466,7 @@ window.SITE_EN = {
     [`בניין 901, קומה 1, חדר 101`, `Building 901, floor 1, room 101`],
     [`בניין 901 נפתח בטביעת אצבע רק בין 7:00 ל-19:00`, `Building 901 opens by fingerprint only between 7:00 and 19:00`],
     [`לפני או אחרי השעות האלה לא נכנסים. בעיה בבניין? מתקשרים לביטחון, 03-5317777, בכל שעה.`, `Before or after those hours you can't get in. A problem in the building? Call security, 03-5317777, any time.`],
-    [`יריד תעסוקה מקוון לכל התחומים ב-27.12, וראיונות בקמפוס ב-14.12`, `An online career fair for all fields on 27.12, and interviews on campus on 14.12`],
-    [`מרכז גשר אקדמיה-תעסוקה מזמין לסטודנטים מכל התחומים: ב-14.12 בין 9:00 ל-13:00 ראיונות עבודה עם הפניקס בבניין 212, וב-27.12 בין 14:00 ל-20:00 יריד מקוון עם מעסיקים. בחינם.`, `The Gesher academia-employment center invites students from all fields: on 14.12, 9:00 to 13:00, job interviews with Phoenix in building 212, and on 27.12, 14:00 to 20:00, an online fair with employers. Free.`],
-    [`לפרטים`, `Details`],
+    [`מפגשי זרקור וקריירה ב-13.12 וב-27.12: מכבי, לאומית ועוד`, `Spotlight and career meetings on 13.12 and 27.12: Maccabi, Leumit and more`],
+    [`סשנים מקוונים של 30 דקות עם מעסיקים, בין 14:00 ל-20:00. ב-13.12 מסלול מדעי החיים והבריאות (מכבי, לאומית, InfinityLabs ועוד) לצד חברות טכנולוגיה, וב-27.12 מסלול רב-תחומי. נרשמים באתר לכל חברה בנפרד. וגם: ב-14.12 בין 9:00 ל-13:00 ראיונות עבודה עם הפניקס בבניין 212.`, `30-minute online sessions with employers, 14:00 to 20:00. On 13.12, a life sciences and health track (Maccabi, Leumit, InfinityLabs and more) alongside tech companies, and on 27.12 a multi-field track. Register on the site for each company separately. Also: on 14.12, 9:00 to 13:00, job interviews with Phoenix in building 212.`],
   ],
 };
