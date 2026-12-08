@@ -679,6 +679,9 @@ footer { padding-block-end: 0; }
 .notice-text { flex: 1; min-inline-size: 0; }
 .notice-title { font-weight: 800; line-height: 1.35; }
 .notice-body { margin-block-start: 2px; font-size: var(--fs-meta); }
+/* A long notice shows two lines until "read more" opens it (renderNotices), so a few notices don't fill a phone screen. */
+.notice-body.is-folded { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.notice-fold { min-block-size: 32px; padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-meta); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .notice-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block-start: var(--s1, 4px); }
 .notice-links .ev-guide { margin: 0; }
 .notice-share { margin-inline-start: auto; min-block-size: 36px; padding-block: 4px; font-size: var(--fs-meta); }
@@ -2192,13 +2195,27 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       el("summary", { text: more.length === 1 ? tr("עוד הודעה אחת") : tr("עוד {n} הודעות", { n: more.length }) }), ...more)] : []));
     box.hidden = !cards.length;
   }
+  // A text longer than this shows its first two lines and a "read more" button; the notice opened from a shared link starts open.
+  const NOTICE_FOLD_CHARS = 120;
+  function noticeBody(n) {
+    const body = el("p", { class: "notice-body", id: `notice-body-${n.id}` }, bidiText(n.text));
+    if (n.text.length <= NOTICE_FOLD_CHARS || n.id === document.documentElement.dataset.notice) return [body];
+    body.classList.add("is-folded");
+    const btn = el("button", { type: "button", class: "notice-fold", "aria-expanded": "false", "aria-controls": body.id, text: tr("להמשך קריאה") });
+    btn.addEventListener("click", () => {
+      const folded = body.classList.toggle("is-folded");
+      btn.setAttribute("aria-expanded", String(!folded));
+      btn.textContent = folded ? tr("להמשך קריאה") : tr("הצגת פחות");
+    });
+    return [body, btn];
+  }
   function noticeBanners(notices, today) {
     return (notices || []).filter((n) => n && n.title && n.text && parseDate(n.from) <= today && today <= parseDate(n.until))
       .map((n) => el("div", { class: "notice", role: "status" },
         el("span", { class: "notice-icon", "aria-hidden": "true", text: "📢" }),
         el("div", { class: "notice-text" },
           el("p", { class: "notice-title", text: n.title }),
-          el("p", { class: "notice-body" }, bidiText(n.text)),
+          ...noticeBody(n),
           el("p", { class: "notice-links" },
             n.guide ? el("a", { class: "ev-guide", href: guideHref(n.guide), text: tr("לכל הפרטים ←") }) : null,
             n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ←` }) : null,
