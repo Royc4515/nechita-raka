@@ -102,6 +102,10 @@ window.SITE_EN = {
     [`נוי ורון הם AI: תאריכים וכללים כדאי לבדוק במקור הרשמי. עד 15 שאלות ביום, והשיחה לא נשמרת בשרת.`, `Noi and Ron are AI: check dates and rules against the official source. Up to 15 questions a day, and the chat isn't saved on the server.`],
   ],
   content: [
+    // Spotlight sessions on 13.12 (faculties/neuro/data.js calendar).
+    [`מפגשי זרקור וקריירה: חברות מדעי החיים והבריאות`, `Spotlight and career meetings: life sciences and health companies`],
+    [`סשנים מקוונים של 30 דקות, נרשמים לכל חברה בנפרד. מכבי ב-14:30 (תפקידי מעבדה, שנה אחרונה ובוגרים), InfinityLabs ב-15:30 (מסלולי AI ודאטה לבוגרי מדעים), לאומית ב-16:00 (בוגרי מדעי החיים; בלו"ז כתוב 16:30), מערך הדיגיטל הלאומי ב-17:00 (גם למדעי החברה). אסותא: השעה עוד לא פורסמה`, `30-minute online sessions, register for each company separately. Maccabi at 14:30 (lab roles, final year and graduates), InfinityLabs at 15:30 (AI and data tracks for science graduates), Leumit at 16:00 (life sciences graduates; the schedule says 16:30), the National Digital Agency at 17:00 (social sciences too). Assuta: time not published yet`],
+    [`הלו"ז וההרשמה`, `Schedule and registration`],
     [`להרשמה`, `Register`],
     [`מבפנים: איך נראה שבוע הסדנאות של שנה ג'`, `From the inside: what the year-3 workshop week looks like`],
     [`רועי כרמלי, שבנה את האתר הזה, כתב בלינקדאין על סדנת ה-BCI: בונים מכשיר מדידה, מתכננים ניסוי, מתכנתים אותו עם כלי AI ומנתחים את הנתונים. ככה זה ייראה גם אצלכם בשנה ג'.`, `Roy Carmelli, who built this site, wrote on LinkedIn about the BCI workshop: you build a measuring device, design an experiment, program it with AI tools and analyze the data. That's what it will look like for you in year 3.`],

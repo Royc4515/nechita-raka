@@ -63,6 +63,10 @@ window.SITE_EN = {
     [`ביט ובייט הם AI: תאריכים וכללים כדאי לבדוק במקור הרשמי. עד 15 שאלות ביום, והשיחה לא נשמרת בשרת.`, `Bit and Byte are AI: check dates and rules against the official source. Up to 15 questions a day, and the chat isn't saved on the server.`],
   ],
   content: [
+    // Spotlight sessions on 13.12 (faculties/cs/data.js calendar).
+    [`מפגשי זרקור וקריירה: חברות טכנולוגיה`, `Spotlight and career meetings: tech companies`],
+    [`סשנים מקוונים של 30 דקות, נרשמים לכל חברה בנפרד. IBI ב-15:00 (בוגרים), InfinityLabs ב-15:30 (מסלולי הכשרה לבוגרים), רפאל ב-16:00 (יש גם משרות סטודנט), מערך הדיגיטל הלאומי ב-17:00, Credito ב-17:30 (שנה ג' ובוגרים), NVIDIA ב-18:00 (משנה ב'; הדף שלה מציין הנדסת חשמל ומחשבים), התעשייה האווירית ב-19:00 (בוגרים; בלו"ז כתוב 18:30)`, `30-minute online sessions, register for each company separately. IBI at 15:00 (graduates), InfinityLabs at 15:30 (training tracks for graduates), Rafael at 16:00 (student jobs too), the National Digital Agency at 17:00, Credito at 17:30 (third year and graduates), NVIDIA at 18:00 (from second year; its page names electrical and computer engineering), Israel Aerospace Industries at 19:00 (graduates; the schedule says 18:30)`],
+    [`הלו"ז וההרשמה`, `Schedule and registration`],
     // Moved from shared/data.en.js: the translations of texts only CS has (faculty PR 6g).
     [`האקתון אבטחת סוכני AI ב-13.12, ההרשמה פתוחה`, `AI agent security hackathon on 13.12, registration is open`],
     [`בבניין 503, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius. מתאים לכל רמה: אפשר לבוא רק להתנסות של כמה שעות, או לקחת פרויקט ולעבוד עליו מתי שנוח עד 22.12, בליווי מנטורים ב-GitHub. אירוע סיום במשרדי Red Hat ב-30.12.`, `In building 503, 9:30 to 15:00, free, with mentors from Red Hat and Nebius. Any level is welcome: come just to try it for a few hours, or take a project and work on it whenever suits you until 22.12, with mentors on GitHub. A closing event at Red Hat's offices on 30.12.`],
