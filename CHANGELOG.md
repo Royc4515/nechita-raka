@@ -10,6 +10,7 @@ Notable changes, newest first. The project ships continuously from `main` (no ve
 
 ### Changed
 
+- The career fair spotlight sessions on 13.12.2026 are now listed per faculty, with each relevant company's time and audience from its page on biu-career-fair.com, linking the schedule and registration page: CS gets the tech companies (from 15:00), brain sciences the life sciences and health companies (from 14:30).
 - The site's own weekly email no longer runs: its cron is removed from `vercel.json`. Roy gets one combined weekly report from Ops Hub, which reads this site's stats (including clicked links, Google queries and chat topics). `/api/cron/weekly` stays, so the email can be turned back on by restoring the cron line. The Search Console cron stays: the dashboard and Ops Hub read its data.
 
 ### Fixed

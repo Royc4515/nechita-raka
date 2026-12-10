@@ -1117,8 +1117,6 @@ window.SITE_EN = {
     [`בניין 212, קומה 1, הספרייה למדעי החיים, עד 13:00. תפקידים בטכנולוגיה, דאטה, פיננסים ועוד. מביאים קורות חיים`, `Building 212, floor 1, the Life Sciences library, until 13:00. Roles in technology, data, finance and more. Bring a CV`],
     [`מפגש חשיפה בזום: סמסטר חילופים בחו"ל`, `Zoom info session: an exchange semester abroad`],
     [`ההרשמה לחילופים בסמסטר א' תשפ"ח נפתחה. מלגות Erasmus+ או סיוע של עד 1,500 דולר. ב-30.12 מפגש באנגלית`, `Applications for exchange in semester A of 2027-28 are open. Erasmus+ scholarships or aid of up to $1,500. A session in English on 30.12`],
-    [`מפגשי זרקור וקריירה: חברות טכנולוגיה ומדעי החיים`, `Spotlight and career meetings: tech and life sciences companies`],
-    [`סשנים מקוונים של 30 דקות, עד 20:00. נרשמים לכל חברה בנפרד: NVIDIA, רפאל, מכבי, לאומית, InfinityLabs ועוד. לסטודנטים ולבוגרים`, `30-minute online sessions, until 20:00. Register for each company separately: NVIDIA, Rafael, Maccabi, Leumit, InfinityLabs and more. For students and alumni`],
     [`מפגשי זרקור וקריירה: חברות רב-תחומיות`, `Spotlight and career meetings: multi-field companies`],
     [`סשנים מקוונים של 30 דקות, עד 20:00. נרשמים לכל חברה בנפרד: BDO, קרדיטו, מערך הדיגיטל הלאומי ועוד. לסטודנטים ולבוגרים`, `30-minute online sessions, until 20:00. Register for each company separately: BDO, Credito, the National Digital Agency and more. For students and alumni`],
     [`נרשמתם להנחה בחניונים ושילמתם מחיר מלא? טופס זיכוי עד 10.12`, `Registered for the parking discount but paid full price? Refund form until 10.12`],
