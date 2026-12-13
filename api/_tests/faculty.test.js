@@ -7,7 +7,7 @@ import { DECOR_STYLES, DEFAULT_FACULTY, FACULTIES, FACULTY, HERO_VARIANTS, MASCO
 import { loadContent, loadEnglish } from "../../faculties/content.js";
 import { browserFaculty, copyFacultyAssets, decorFiles, facultyImageFiles, facultyImageTargets, facultyScript, heroArtFiles, nameStem, reserveDownload, webmanifest } from "../../scripts/faculty-public.mjs";
 import { facultyImageNames, foreignFacultyLeaks, mascotImageNames } from "../../scripts/faculty-guard.mjs";
-import { accentLine, audienceOf, esc, guidePage, homeDescription, homePage, llmsTxt, loadData, noticePage, noticeUrl, robotsTxt, withDecor, withHero, withHeroArt, withMascotShadow, withSiteName, withStatusPath, withTagline, withTheme } from "../../scripts/prerender.mjs";
+import { accentLine, audienceOf, esc, guideDescription, guidePage, guidePageTitle, homeDescription, homePage, llmsTxt, loadData, noticePage, noticeUrl, robotsTxt, withDecor, withHero, withHeroArt, withMascotShadow, withSiteName, withStatusPath, withTagline, withTheme } from "../../scripts/prerender.mjs";
 
 const clone = (value) => structuredClone(value);
 const DARK_SPLIT_TEXT = "@media (prefers-color-scheme: dark)";
@@ -569,4 +569,20 @@ test("a notice's page is the home page with the notice's own link preview, marke
   assert.ok(withImage.includes('<meta name="robots" content="noindex, follow">'));
   assert.ok(withImage.includes("כותרת &quot;בדיקה&quot;") && withImage.includes("טקסט &lt;ההודעה&gt;"), "escaped");
   assert.ok(!noticePage(template, data, notice, "2026-11-25", false).includes("/assets/notices/"), "no image: the site's own preview");
+});
+
+test("a guide's seo title and description are what Google shows; without seo the page keeps the old format", () => {
+  const template = readFileSync("web/index.html", "utf8");
+  const data = loadData();
+  const shuttle = data.guides.find((g) => g.id === "shuttle");
+  assert.ok(shuttle && shuttle.seo, "the shuttle guide (shared/data.js) has an seo block, in both faculties");
+  const page = guidePage(template, data, shuttle, "2026-12-13");
+  assert.ok(page.includes(`<title>${esc(`${shuttle.seo.title} | ${FACULTY.site.brand}`)}</title>`), "the seo title, with the brand");
+  assert.ok(page.includes(`<meta name="description" content="${esc(shuttle.seo.description)} יוזמה של סטודנט, לא אתר רשמי של האוניברסיטה.">`), "the answer first, then the disclaimer");
+  assert.ok(page.includes(`<h2 id="guide-title" tabindex="-1">${esc(shuttle.title)}</h2>`), "the heading on the page stays the guide's title");
+  const plain = data.guides.find((g) => !g.seo);
+  assert.equal(guidePageTitle(plain), `${plain.title} - בר אילן | ${FACULTY.site.brand}`);
+  assert.ok(guideDescription(plain).includes("מדריך צעד אחר צעד ל"));
+  // index.html sets document.title when a guide opens in the page; it must say the same as the built <title>.
+  assert.ok(template.includes(`guide.seo && guide.seo.title ? tr("{title} | נחיתה רכה"`));
 });

@@ -160,6 +160,20 @@ function checkGuide(g) {
   for (const src of g.sources || []) if (!isHttps(src.url)) error(`מקור עם כתובת לא תקינה במדריך "${where}".`, src.label || where);
   if (g.courses != null && g.courses !== true) error(`במדריך "${where}" השדה courses הוא true או שלא כותבים אותו.`, where);
   if (!isList(g.sources) || !g.sources.length) warn(`למדריך "${where}" אין sources. כדאי לציין מאיפה המידע.`, where);
+  if (g.seo != null) checkSeo(g, where);
+}
+
+// seo: the title and description Google shows for a guide's page (scripts/prerender.mjs). Google cuts a title after
+// about 60 characters and a description after about 160, so the answer has to come first and fit.
+const SEO_TITLE_MAX = 50; // the page adds " | נחיתה רכה"
+const SEO_DESCRIPTION_MAX = 160;
+function checkSeo(g, where) {
+  const { title, description } = g.seo || {};
+  if (typeof g.seo !== "object" || Array.isArray(g.seo) || (title == null && description == null)) { error(`ב"${where}" השדה seo צריך להיות { title, description }.`, where); return; }
+  if (title != null && !isText(title)) error(`ב"${where}" השדה seo.title צריך להיות טקסט.`, where);
+  if (description != null && !isText(description)) error(`ב"${where}" השדה seo.description צריך להיות טקסט.`, where);
+  if (isText(title) && title.length > SEO_TITLE_MAX) warn(`ב"${where}" seo.title ארוך מ-${SEO_TITLE_MAX} תווים (${title.length}), וגוגל יחתוך אותו.`, title);
+  if (isText(description) && description.length > SEO_DESCRIPTION_MAX) warn(`ב"${where}" seo.description ארוך מ-${SEO_DESCRIPTION_MAX} תווים (${description.length}), וגוגל יחתוך את הסוף.`, description);
 }
 
 function checkStepLinks(g, where) {
