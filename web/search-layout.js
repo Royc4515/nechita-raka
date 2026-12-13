@@ -1,5 +1,6 @@
 /*
-  Search helpers with no DOM: the Hebrew keyboard layout, and how well a query's words sit in a result.
+  Search helpers with no DOM: the Hebrew keyboard layout, how well a query's words sit in a result, and what
+  counts as a find for the dashboard.
   Used by the site search and the palette in index.html, and by the tests (api/_tests/search-layout.test.js).
 
   A plain script, like shabbat-times.js: no import or export, so index.html loads it before its own script,
@@ -85,5 +86,12 @@
     return typedQuality <= 1 && layoutQuality === 3;
   }
 
-  root.NR_LAYOUT = Object.freeze({ QWERTY_TO_HEBREW, toHebrewLayout, isLatin, layoutHint, matchKind, docQuality, queryQuality, useLayout });
+  /**
+   * How many results a search reports to track.js (the dashboard's "searches that found something"). Results that
+   * all match only inside other words or behind a prefix letter ("שרת" in "משרת") count as none; a close spelling
+   * (fuzzy) or a course is a real find. strong: some site result matched at the start of a word (docQuality >= 2).
+   */
+  const foundCount = (total, { strong = false, fuzzy = false, courses = 0 } = {}) => (total > 0 && !strong && !fuzzy && !courses ? 0 : total);
+
+  root.NR_LAYOUT = Object.freeze({ QWERTY_TO_HEBREW, toHebrewLayout, isLatin, layoutHint, matchKind, docQuality, queryQuality, useLayout, foundCount });
 })(globalThis);

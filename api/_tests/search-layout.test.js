@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import "../../web/search-layout.js";
 
-const { isLatin, layoutHint, matchKind, queryQuality, toHebrewLayout, useLayout } = globalThis.NR_LAYOUT;
+const { foundCount, isLatin, layoutHint, matchKind, queryQuality, toHebrewLayout, useLayout } = globalThis.NR_LAYOUT;
 // The page's own forms come from its synonym list; here a word is only itself.
 const self = (token) => [[token, 1]];
 const doc = (t, k = "", b = "") => ({ t, k, b });
@@ -82,4 +82,14 @@ test("the Hebrew layout wins only when the letters as typed were not meant", () 
   assert.ok(useLayout(1, 3, true));
   assert.ok(!useLayout(3, 2, true));
   assert.ok(!useLayout(2, 0, true));
+});
+
+test("what the dashboard hears: results that only match inside other words count as nothing found", () => {
+  // "שרת" in "משרת סטודנט" (Ops Hub, 29.11-5.12.2026), in the page search and in the palette alike
+  assert.equal(foundCount(5, { strong: false }), 0);
+  assert.equal(foundCount(5, { strong: true }), 5);
+  // a close spelling or a course is a real find
+  assert.equal(foundCount(4, { strong: false, fuzzy: true }), 4);
+  assert.equal(foundCount(3, { strong: false, courses: 1 }), 3);
+  assert.equal(foundCount(0, { strong: false }), 0);
 });

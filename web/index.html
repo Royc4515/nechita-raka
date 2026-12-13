@@ -1017,7 +1017,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   const MONTH_FMT = new Intl.DateTimeFormat(LOCALE, { month: "short" });
   const EMPTY_SUGGESTIONS = [tr("ציונים"), tr("מבחנים"), tr("למדה"), tr("וואטסאפ")];
   // Queries typed with the keyboard left in English, and how well a word matches (web/search-layout.js)
-  const { toHebrewLayout, isLatin, layoutHint, docQuality, queryQuality, useLayout } = window.NR_LAYOUT;
+  const { toHebrewLayout, isLatin, layoutHint, docQuality, queryQuality, useLayout, foundCount } = window.NR_LAYOUT;
   const $ = (sel) => document.querySelector(sel);
   /** Build an element: el("p", {class: "x", text: "y"}, child, ...) */
   function el(tag, attrs, ...children) {
@@ -2531,11 +2531,17 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       const siteRanked = rankEntries(index, raw);
       const site = siteRanked.list.slice(0, 10);
       const courses = rankCourses(raw, Boolean(siteRanked.fuzzy)).slice(0, 3);
-      return [...site.slice(0, 10 - courses.length), ...courses];
+      const shown = [...site.slice(0, 10 - courses.length), ...courses];
+      // The same rule as the page search: results that only match inside another word count as nothing found.
+      // don't touch / the palette reported "שרת" (only "משרת") as 5 found after #128 fixed the page search
+      found = foundCount(shown.length, { courses: courses.length, fuzzy: siteRanked.fuzzy,
+        strong: siteRanked.list.some((e) => strongMatch(e.doc, siteRanked.query, siteRanked.mode)) });
+      return shown;
     }
+    let found = 0;
     function paint() {
       results = search();
-      if (input.value.trim()) window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: input.value.trim(), results: results.length } }));
+      if (input.value.trim()) window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: input.value.trim(), results: found } }));
       active = Math.min(active, Math.max(0, results.length - 1));
       if (!results.length) {
         list.replaceChildren(el("li", { class: "p-empty", role: "presentation", text: tr("לא נמצא. נסו מילה אחרת.") }));
@@ -2968,9 +2974,9 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       // track.js counts the search a visitor settles on, and whether it found anything: results that only match
       // behind a prefix letter or inside another word ("שרת" in "משרת") count as nothing found.
       if (active && !fromAddress) {
-        const weakOnly = total > 0 && courseCount === 0 && ranked.list.length > 0
-          && !ranked.fuzzy && !ranked.list.some((e) => strongMatch(e.doc, ranked.query, ranked.mode));
-        window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: raw, results: weakOnly ? 0 : total } }));
+        const results = foundCount(total, { courses: courseCount, fuzzy: ranked.fuzzy,
+          strong: ranked.list.some((e) => strongMatch(e.doc, ranked.query, ranked.mode)) });
+        window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: raw, results } }));
       }
       // The strip appears when there is a lot to sift through, or when a birthday is among the results.
       const showHits = active && (total > TOP_HITS || ranked.list.slice(0, TOP_HITS).some((e) => e.birthday));
