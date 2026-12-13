@@ -772,6 +772,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
 <script src="./data.js"></script>
 <!-- The faculty (names, mascots, theme), written by the build from faculties/<id>/faculty.js; read by the launcher below, peek.js and chat.js. -->
 <script src="./faculty.js"></script>
+<!-- Search helpers with no DOM (the Hebrew keyboard layout, how well a word matches), shared with the tests. -->
+<script src="./search-layout.js"></script>
 <script>
   /* Language: Hebrew by default. ?lang=en (or the EN button) switches and is remembered on this device.
      The English strings (data.en.js) load only in English, before the page script reads them. */
@@ -1013,8 +1015,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   const UPCOMING_SHOWN = 5;
   const MONTH_FMT = new Intl.DateTimeFormat(LOCALE, { month: "short" });
   const EMPTY_SUGGESTIONS = [tr("ציונים"), tr("מבחנים"), tr("למדה"), tr("וואטסאפ")];
-  // Hebrew keyboard layout, for queries typed with the keyboard left in English
-  const QWERTY_TO_HEBREW = { q: "/", w: "'", e: "ק", r: "ר", t: "א", y: "ט", u: "ו", i: "ן", o: "ם", p: "פ", a: "ש", s: "ד", d: "ג", f: "כ", g: "ע", h: "י", j: "ח", k: "ל", l: "ך", ";": "ף", z: "ז", x: "ס", c: "ב", v: "ה", b: "נ", n: "מ", m: "צ", ",": "ת", ".": "ץ" };
+  // Queries typed with the keyboard left in English, and how well a word matches (web/search-layout.js)
+  const { toHebrewLayout, isLatin, layoutHint, docQuality, queryQuality, useLayout } = window.NR_LAYOUT;
   const $ = (sel) => document.querySelector(sel);
   /** Build an element: el("p", {class: "x", text: "y"}, child, ...) */
   function el(tag, attrs, ...children) {
@@ -1285,16 +1287,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   // word. A search whose results are all of the weak kind is counted as finding nothing, so the dashboard
   // shows the gap. Only for counting: the results still show, ranked below the real matches.
   // mode "all": every word must match strongly ("שרת האוניברסיטה" is still a miss); "any": one is enough.
-  function strongMatch(doc, query, mode) {
-    return query.required[mode === "all" ? "every" : "some"]((token) => formsOf(token).some(([option]) =>
-      ["t", "k", "b"].some((field) => {
-        const f = doc[field];
-        for (let i = f.indexOf(option); i !== -1; i = f.indexOf(option, i + 1)) {
-          if (i === 0 || f[i - 1] === " " || (f[i - 1] === "ה" && (i === 1 || f[i - 2] === " "))) return true;
-        }
-        return false;
-      })));
-  }
+  // 2 = the start of a word or more (ה, the article, allowed before it); see matchKind in web/search-layout.js.
+  const strongMatch = (doc, query, mode) => docQuality(doc, query.required, formsOf, mode) >= 2;
   // "במילואים" or "כשמפספסים" typed with one or two prefix letters: also the word without them (and its
   // synonyms), trusted less. Computed once per word typed.
   const FORMS = new Map();
@@ -1348,7 +1342,6 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     return score + doc.boost;
   }
   const BIRTHDAY_WORDS = "יום הולדת יומולדת מזל טוב רועי חונך עוגה חגיגה";
-  const isLatin = (raw) => /^[a-z;,.' ]+$/i.test(raw);
   // Ranks entries ({ doc }) for what the user typed: every word, then the keyboard-layout fix, then any word.
   // fuzzy: false keeps to exact words (the course list, when the rest of the site already matched exactly).
   function rankEntries(entries, raw, { fuzzy: allowFuzzy = true } = {}) {
@@ -1356,12 +1349,18 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       .sort((a, b) => b[1] - a[1]).map(([e]) => e);
     const query = parseQuery(normalize(raw));
     let list = run(query, "all");
-    if (list.length) return { list, query, mode: "all" };
+    // Typed in English letters: the Hebrew layout's results also win when the letters as typed only sit inside
+    // other words ("rga" in "bargate", while "רעש" is a word), not only when they find nothing. "cs" and "moodle" stay.
+    // don't touch / "thl branho" ("איך נרשמים") found the dorms FAQ only because nothing else matched (Ops Hub, 6.12-12.12.2026)
     if (isLatin(raw)) {
       const alt = parseQuery(normalize(toHebrewLayout(raw)));
-      list = run(alt, "all");
-      if (list.length) return { list, query: alt, mode: "all", remapped: toHebrewLayout(raw) };
+      const altList = run(alt, "all");
+      const quality = (found, q) => queryQuality(found.map((e) => e.doc), q.required, formsOf);
+      if (altList.length && useLayout(quality(list, query), quality(altList, alt), layoutHint(raw))) {
+        return { list: altList, query: alt, mode: "all", remapped: toHebrewLayout(raw) };
+      }
     }
+    if (list.length) return { list, query, mode: "all" };
     // Close spellings cost a pass over every word of every entry: only for a short query (a sentence pasted
     // in, or a crafted ?q= link, keeps to exact words).
     if (!allowFuzzy || query.required.length > 8 || raw.length > 100) return { list: run(query, "any"), query, mode: "any" };
@@ -1370,7 +1369,6 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     if (list.length) return { list, query, mode: "all", fuzzy: true };
     return { list: run(query, "any", true), query, mode: "any", fuzzy: true };
   }
-  const toHebrewLayout = (text) => [...text.toLowerCase()].map((ch) => QWERTY_TO_HEBREW[ch] || ch).join("");
   // ---------- Dates ----------
   function parseDate(iso) {
     const [y, m, d] = iso.split("-").map(Number);

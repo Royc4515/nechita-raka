@@ -15,6 +15,7 @@ Notable changes, newest first. The project ships continuously from `main` (no ve
 
 ### Fixed
 
+- Site search tries the Hebrew keyboard layout for a query typed in English letters also when those letters only appear inside other words, not only when they find nothing: "rga" showed "Bar-Gate" instead of "רעש", "chi" a lecturer's address instead of "בין", ",ap" 74 unrelated results instead of "תשפ". The letters as typed keep their results when they start or form a real word ("cs", "moodle", an English word on the English site). The layout map and the match rules moved to `web/search-layout.js`, with tests. Ops Hub, week 6.12-12.12.2026: "thl branho" ("איך נרשמים") was already converted and found the dorms FAQ, so its "found" was correct.
 - Site search no longer counts a word hidden behind a Hebrew prefix letter as a find: "שרת" matched "משרת סטודנט" as a whole word, so a content gap showed as "found" on the dashboard (week 29.11-5.12.2026). Such matches now rank below real ones and, when they are all a search found, the search is counted as finding nothing. Results on screen are unchanged.
 
 - Removed the "Lemida Video Finder" item from Tools and perks: its GitHub repository was deleted or made private, so the link led to a 404.
