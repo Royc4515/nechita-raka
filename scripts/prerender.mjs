@@ -421,13 +421,26 @@ function homeHead(data, updated) {
   return headHtml({ title: HOME_TITLE, description, url, type: "website", modified: updated, graph });
 }
 
-/** Same format as guideTitle() in index.html, so the title doesn't change when the script runs. */
-export const guidePageTitle = (guide) => `${guide.title} - בר אילן | ${BRAND}`;
+/**
+ * Same format as guideTitle() in index.html, so the title doesn't change when the script runs.
+ * A guide's `seo.title` (data.js) replaces "<title> - בר אילן" when the words people search for differ from the
+ * guide's heading ("שאטל בר אילן" against "השאטל בקמפוס"); the heading on the page stays the guide's title.
+ */
+export const guidePageTitle = (guide) => (guide.seo && guide.seo.title ? `${guide.seo.title} | ${BRAND}` : `${guide.title} - בר אילן | ${BRAND}`);
+
+/**
+ * The guide's meta description, which is most of what a searcher reads in the result. A guide's `seo.description`
+ * puts the answer itself first (the hours, the price), instead of the summary's promise of it.
+ */
+export function guideDescription(guide) {
+  if (guide.seo && guide.seo.description) return `${guide.seo.description} ${NOT_OFFICIAL}`;
+  return `${guide.summary || guide.title} מדריך צעד אחר צעד ל${AUDIENCE.people} בבר אילן, מתוך האתרים הרשמיים. ${NOT_OFFICIAL}`;
+}
 
 function guideHead(data, guide, updated) {
   const url = guideUrl(guide.id);
   const modified = isoFromDmy(guide.checkedOn) || updated;
-  const description = `${guide.summary || guide.title} מדריך צעד אחר צעד ל${AUDIENCE.people} בבר אילן, מתוך האתרים הרשמיים. ${NOT_OFFICIAL}`;
+  const description = guideDescription(guide);
   const title = guidePageTitle(guide);
   const sources = (guide.sources || []).filter((s) => s && isSafeUrl(s.url));
   const graph = [

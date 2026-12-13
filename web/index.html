@@ -1009,7 +1009,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   const GUIDE_PATH = /^\/([a-z0-9-]+)$/;
   const guideHref = (id) => `./${id}`;
   // Same format as the <title> the build writes into each guide's page (scripts/prerender.mjs).
-  const guideTitle = (guide) => tr("{title} - בר אילן | נחיתה רכה", { title: guide.title });
+  // A guide's seo.title (data.js) names it the way people search for it, as guidePageTitle() does.
+  const guideTitle = (guide) => (guide.seo && guide.seo.title ? tr("{title} | נחיתה רכה", { title: tr(guide.seo.title) }) : tr("{title} - בר אילן | נחיתה רכה", { title: guide.title }));
   // A guide's built page starts with its own title, so the home title comes from the page itself.
   const BASE_TITLE = tr(document.documentElement.dataset.homeTitle || document.title);
   const UPCOMING_SHOWN = 5;
