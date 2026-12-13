@@ -51,8 +51,9 @@
       }
       return best;
     });
+    // A loop, not Math.min(...kinds): a pasted query of 200k words would overflow the call stack.
     if (!kinds.length) return 0;
-    return mode === "all" ? Math.min(...kinds) : Math.max(...kinds);
+    return kinds.reduce((a, b) => (mode === "all" ? Math.min(a, b) : Math.max(a, b)));
   }
 
   /** A list of results is as good as its best one; 0 for an empty list. */

@@ -47,6 +47,8 @@ test("a list is as good as its best result; 'all' needs every word, 'any' one", 
   assert.equal(queryQuality(docs, ["שרת", "דיור"], self, "all"), 0);
   assert.equal(queryQuality(docs, ["שרת", "דיור"], self, "any"), 3);
   assert.equal(queryQuality([], ["שרת"], self), 0);
+  // a huge pasted query (security review of #134): no stack overflow
+  assert.equal(queryQuality(docs, Array(300000).fill("נרשמים"), self), 3);
   // a synonym's whole word counts
   assert.equal(queryQuality([doc("למדה")], ["moodle"], () => [["moodle", 1], ["למדה", 1]]), 3);
 });
