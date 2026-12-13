@@ -41,6 +41,7 @@ const FILES = [
   "shabbat.js",
   "shabbat.css",
   "shabbat-times.js",
+  "search-layout.js",
   "icons",
 ];
 // Written by the build for the selected faculty (FACULTY env var, default cs; see faculties/index.js):

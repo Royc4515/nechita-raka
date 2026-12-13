@@ -201,7 +201,7 @@ window.SITE_EN = {
     [`אין תוצאות`, `No results`],
     [`נמצאה תוצאה אחת`, `1 result`],
     [`נמצאו {n} תוצאות`, `{n} results`],
-    [`המקלדת הייתה באנגלית? מוצגות תוצאות עבור „`, `Meant to type in Hebrew? Showing results for "`],
+    [`המקלדת הייתה באנגלית? מוצגות תוצאות עבור „`, `Meant to type in Hebrew? Showing results for “`],
     [`לא נמצא משהו שמתאים לכל המילים. {results} שמתאימות לחלק מהן.`, `Nothing matches all the words. {results} matching some of them.`],
     [`משהו לא נטען כמו שצריך.`, `Something didn't load properly.`],
     [`נראה שיש שגיאה בקובץ data.js. כדאי לבדוק את השינוי האחרון שנעשה בו: פסיק חסר, או גרשיים שהמקלדת בטלפון החליפה (‘ ’ או “ ” במקום \`).`, `data.js seems to have an error. Check the last change made to it: a missing comma, or quotes the phone keyboard replaced (‘ ’ or “ ” instead of \`).`],
