@@ -70,6 +70,28 @@ DESCRIPTION:מקור: לוח הזמנים האקדמי של אוניבר
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:windows-publish-sem-b@{uidDomain}
+DTSTAMP:20261215T080000Z
+DTSTART:20270218T120000Z
+DTEND:20270218T123000Z
+SUMMARY:מתפרסמים חלונות הזמן האישיים לתקופת 
+ השינויים של סמסטר ב׳ (אינ-בר)
+DESCRIPTION:מקור: תקופת השינויים\, אוניברסיטת ב
+ ר אילן\, biu.ac.il/page/22573
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:changes-sem-b-5787@{uidDomain}
+DTSTAMP:20261215T080000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270316
+SUMMARY:תקופת השינויים לקורסי סמסטר ב׳ (לפי ח
+ לון אישי באינ-בר)
+DESCRIPTION:מקור: תקופת השינויים\, אוניברסיטת ב
+ ר אילן\, biu.ac.il/page/22573
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:4660492f5f086239538b0ba0d4b60756@{uidDomain}
 DTSTAMP:20261007T120000Z
 DTSTART;VALUE=DATE:20270301
