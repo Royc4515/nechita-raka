@@ -945,6 +945,8 @@ window.SITE_EN = {
     [`שנה של Google AI Plus בחינם`, `A free year of Google AI Plus`],
     [`Gemini לסטודנטים`, `Gemini for students`],
     [`לממש עד 31.12.2026. נדרש כרטיס אשראי, ואחרי שנה 19 ש"ח לחודש אם לא מבטלים.`, `Redeem by 31.12.2026. A credit card is required, and after the year it's 19 NIS a month unless you cancel.`],
+    [`ההגשות, המועדים והציונים מלמדה: ווידג'ט, התראות וסנכרון ליומן`, `Your Lemida assignments, deadlines and grades: widget, alerts and calendar sync`],
+    [`כלי חינמי שבנה Ben Bar ממדעי המחשב. לא של האוניברסיטה, והקוד שלו סגור. מתחברים איתו לחשבון שלכם בלמדה. לאייפון, לאייפד ולדפדפן במחשב. את המועדים ואת ההגשות מוודאים תמיד בלמדה עצמה.`, `A free tool built by Ben Bar from Computer Science. Not a university tool, and its code is closed. It connects to your Lemida account. For iPhone, iPad and computer browsers. Always confirm deadlines and submissions in Lemida itself.`],
     [`לוח השנה האקדמי תשפ"ז`, `Academic calendar 2026-27`],
     [`סמסטר א'`, `Semester A`],
     [`בחינות סמסטר א'`, `Semester A exams`],
