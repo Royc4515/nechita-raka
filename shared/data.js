@@ -1026,6 +1026,15 @@ window.SITE_DATA = {
           url: `https://benbar101.github.io/toar/`,
           keywords: [`toar`, `למדה`, `lemida`, `lemida lean`, `moodle`, `מודל`, `הגשות`, `הגשה`, `מטלות`, `תרגילים`, `מועדי הגשה`, `דדליין`, `deadline`, `תזכורת`, `התראות`, `ציונים`, `יומן`, `ווידג'ט`, `widget`, `אפליקציה`, `אייפון`, `iphone`, `ipad`, `תוסף`, `כרום`, `chrome`, `firefox`, `safari`, `extension`],
         },
+        {
+          // האזהרה על גיבוי וייצוא היא בגלל שהאפליקציה חדשה ומתוחזקת בידי אדם אחד, והסיכומים נשמרים במכשיר.
+          id: `talis-notes`,
+          desc: `סיכומים בכתב יד על מצגות ו-PDF, בחינם`,
+          name: `Tali's Notes`,
+          note: `בנה אריאל מזרחי, בלי מנוי ובלי פרסומות. לאייפד, לאייפון ולאנדרואיד. אפליקציה חדשה: הפעילו גיבוי וייצאו ל-PDF סיכומים חשובים.`,
+          url: `https://talisnotes.github.io/`,
+          keywords: [`talis notes`, `tali's notes`, `notes`, `סיכומים`, `סיכום`, `כתב יד`, `לכתוב`, `מחברת`, `מחברות`, `מצגות`, `pdf`, `טאבלט`, `אייפד`, `ipad`, `אייפון`, `iphone`, `אנדרואיד`, `android`, `עט`, `apple pencil`, `s pen`, `goodnotes`, `notability`, `אפליקציה`, `בחינם`],
+        },
       ],
     },
   ],
