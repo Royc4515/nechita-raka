@@ -948,7 +948,7 @@ window.SITE_EN = {
     [`ההגשות, המועדים והציונים מלמדה: ווידג'ט, התראות וסנכרון ליומן`, `Your Lemida assignments, deadlines and grades: widget, alerts and calendar sync`],
     [`כלי חינמי שבנה Ben Bar ממדעי המחשב. לא של האוניברסיטה, והקוד שלו סגור. מתחברים איתו לחשבון שלכם בלמדה. לאייפון, לאייפד ולדפדפן במחשב. את המועדים ואת ההגשות מוודאים תמיד בלמדה עצמה.`, `A free tool built by Ben Bar from Computer Science. Not a university tool, and its code is closed. It connects to your Lemida account. For iPhone, iPad and computer browsers. Always confirm deadlines and submissions in Lemida itself.`],
     [`סיכומים בכתב יד על מצגות ו-PDF, בחינם`, `Handwritten notes on slides and PDFs, free`],
-    [`בנה אריאל מזרחי, בלי מנוי ובלי פרסומות. לאייפד, לאייפון ולאנדרואיד. אפליקציה חדשה: הפעילו גיבוי וייצאו ל-PDF סיכומים חשובים.`, `Built by Ariel Mizrahi, with no subscription and no ads. For iPad, iPhone and Android. It's a new app: turn on backup and export important notes to PDF.`],
+    [`נבנה על ידי אריאל מזרחי, בלי מנוי ובלי פרסומות. לאייפד, לאייפון ולאנדרואיד. אפליקציה חדשה: הפעילו גיבוי וייצאו ל-PDF סיכומים חשובים.`, `Built by Ariel Mizrahi, with no subscription and no ads. For iPad, iPhone and Android. It's a new app: turn on backup and export important notes to PDF.`],
     [`לוח השנה האקדמי תשפ"ז`, `Academic calendar 2026-27`],
     [`סמסטר א'`, `Semester A`],
     [`בחינות סמסטר א'`, `Semester A exams`],
