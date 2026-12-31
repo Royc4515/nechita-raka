@@ -86,6 +86,7 @@ window.SITE_EN = {
     [`מפה: {title}`, `Map: {title}`],
     [`פתיחה במסך מלא`, `Open full screen`],
     [`→ כל המדריכים`, `← All guides`],
+    [`כל המדריכים (עוד {n})`, `All guides ({n} more)`],
     [`כדאי לדעת`, `Good to know`],
     [`. נבדק ב-`, `. Checked on `],
     [`. אם משהו השתנה, המקור הרשמי קובע.`, `. If anything changed, the official source wins.`],

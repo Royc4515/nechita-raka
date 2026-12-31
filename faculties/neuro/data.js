@@ -342,6 +342,7 @@ window.SITE_DATA = {
     {
       id: `university`,
       title: `אתרי האוניברסיטה והתוכנית`,
+      collapsed: true, // הרשימה הארוכה בדף; הקישורים הנפוצים כבר ב"הכי שימושי"
       items: [
         {
           id: `inbar`,

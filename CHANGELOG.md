@@ -10,6 +10,7 @@ Notable changes, newest first. The project ships continuously from `main` (no ve
 
 ### Changed
 
+- The home page is shorter, mostly on a phone: the notices moved under the search box, only the first shows in full and the next two are one line each, the guides section shows six guides and a button for the rest, and the university sites list is collapsed. Search still looks through everything.
 - The page is arranged for the exam season (from 31.12.2026): the exams and reserve-duty guides, study materials and formula sheets come first, the chat suggests exam questions, and the banner above the guides leads to the exams guide instead of the first-week one.
 - The career fair spotlight sessions on 13.12.2026 are now listed per faculty, with each relevant company's time and audience from its page on biu-career-fair.com, linking the schedule and registration page: CS gets the tech companies (from 15:00), brain sciences the life sciences and health companies (from 14:30).
 - The site's own weekly email no longer runs: its cron is removed from `vercel.json`. Roy gets one combined weekly report from Ops Hub, which reads this site's stats (including clicked links, Google queries and chat topics). `/api/cron/weekly` stays, so the email can be turned back on by restoring the cron line. The Search Console cron stays: the dashboard and Ops Hub read its data.
