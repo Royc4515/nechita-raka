@@ -13,8 +13,6 @@ window.SITE_EN = {
     // The chat's suggestion buttons (chat.suggestions); the other three are shared.
     [`איך בוחרים מסלול במדעי המוח?`, `How do I choose a track in Brain Sciences?`],
     [`איפה נמצא בניין 901?`, `Where is building 901?`],
-    [`איך נרשמים לקורסים של המחלקה השנייה?`, `How do I register for the second department's courses?`],
-    [`למי כותבים כשיש שאלה על התוכנית?`, `Who do I write to with a question about the program?`],
     // The Shabbat rest's closed page (site.shabbat).
     [`גם האתר לוקח מנוחה`, `The site takes a rest too`],
     [`בשבת גם נוי ורון מכבים את המסכים, והאתר נח איתם. הסינפסות שלהם נחות, ושל האתר גם.`, `On Shabbat Noi and Ron switch off their screens too, and the site rests with them. Their synapses are resting, and so are the site's.`],
@@ -108,13 +106,7 @@ window.SITE_EN = {
     [`מפגשי זרקור וקריירה: חברות מדעי החיים והבריאות`, `Spotlight and career meetings: life sciences and health companies`],
     [`סשנים מקוונים של 30 דקות, נרשמים לכל חברה בנפרד. מכבי ב-14:30 (תפקידי מעבדה, שנה אחרונה ובוגרים), InfinityLabs ב-15:30 (הכשרה בחינם ב-AI ודאטה לבוגרים, עם השמה; רשמית להנדסה, מדמ"ח ומדעים מדויקים, שווה לשאול אם מקבלים ממדעי המוח), לאומית ב-16:00 (בוגרי מדעי החיים; בלו"ז כתוב 16:30), מערך הדיגיטל הלאומי ב-17:00 (גם למדעי החברה). אסותא: השעה עוד לא פורסמה`, `30-minute online sessions, register for each company separately. Maccabi at 14:30 (lab roles, final year and graduates), InfinityLabs at 15:30 (free AI and data training for graduates, with placement; officially for engineering, CS and exact sciences, so ask whether they take brain sciences), Leumit at 16:00 (life sciences graduates; the schedule says 16:30), the National Digital Agency at 17:00 (social sciences too). Assuta: time not published yet`],
     [`הלו"ז וההרשמה`, `Schedule and registration`],
-    [`להרשמה`, `Register`],
-    [`מבפנים: איך נראה שבוע הסדנאות של שנה ג'`, `From the inside: what the year-3 workshop week looks like`],
-    [`רועי כרמלי, שבנה את האתר הזה, כתב בלינקדאין על סדנת ה-BCI: בונים מכשיר מדידה, מתכננים ניסוי, מתכנתים אותו עם כלי AI ומנתחים את הנתונים. ככה זה ייראה גם אצלכם בשנה ג'.`, `Roy Carmelli, who built this site, wrote on LinkedIn about the BCI workshop: you build a measuring device, design an experiment, program it with AI tools and analyze the data. That's what it will look like for you in year 3.`],
-    [`לפוסט בלינקדאין`, `Read the LinkedIn post`],
     [`איך זה נראה מבפנים (לינקדאין)`, `What it looks like from the inside (LinkedIn)`],
-    [`האקתון אבטחת סוכני AI ב-13.12, פתוח גם לסטודנטים למדעי המוח`, `AI agent security hackathon on 13.12, open to brain sciences students too`],
-    [`ההאקתון של המחלקה למדעי המחשב פתוח לכל סטודנטי המדעים, כולל מדעי החיים. בבניין מדעי המחשב, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius. מתאים לכל רמה, גם להתנסות של כמה שעות בלבד.`, `The Computer Science department's hackathon is open to all science students, life sciences included. In the Computer Science building, 9:30 to 15:00, free, with mentors from Red Hat and Nebius. Any level is welcome, even for just a few hours of hands-on.`],
     [`האקתון אבטחת סוכני AI, פתוח גם לסטודנטים למדעי המוח`, `AI agent security hackathon, open to brain sciences students too`],
     [`בבניין מדעי המחשב, עד 15:00. בחינם, עם Red Hat ו-Nebius. פיתוח בצוותים עד 22.12 ואירוע סיום ב-30.12`, `In the Computer Science building, until 15:00. Free, with Red Hat and Nebius. Team development until 22.12 and a closing event on 30.12`],
     [`פטור מקורס בחירה (מתשפ"ה): על קורס שנלמד במוסד אקדמי מוכר אחר, עד 2 קורסי בחירה בחד-חוגי ועד 1 בדו-חוגי. מבקשים אישור מראש (לא ניתן בדיעבד), הסילבוס צריך להראות נגיעה ישירה למוח, הציון 80 לפחות, ולא על סמך סמינר או סמינריון.`, `Elective exemption (since 2024-25): for a course taken at another recognized academic institution, up to 2 electives in the single major and 1 in a double major. Ask for approval in advance (not retroactively); the syllabus must relate directly to the brain, the grade must be 80 or more, and a seminar doesn't count.`],
@@ -476,10 +468,6 @@ window.SITE_EN = {
     [`אפליקציה שעוזרת למצוא מעבדה במרכז לחקר המוח, לפרקטיקום או להמשך`, `An app that helps you find a lab at the brain research center, for the practicum or beyond`],
     [`הסמינר השבועי של המרכז לחקר המוח`, `The brain research center's weekly seminar`],
     [`בניין 901, קומה 1, חדר 101`, `Building 901, floor 1, room 101`],
-    [`בניין 901 נפתח בטביעת אצבע רק בין 7:00 ל-19:00`, `Building 901 opens by fingerprint only between 7:00 and 19:00`],
-    [`לפני או אחרי השעות האלה לא נכנסים. בעיה בבניין? מתקשרים לביטחון, 03-5317777, בכל שעה.`, `Before or after those hours you can't get in. A problem in the building? Call security, 03-5317777, any time.`],
-    [`מפגשי זרקור וקריירה ב-13.12 וב-27.12: מכבי, לאומית ועוד`, `Spotlight and career meetings on 13.12 and 27.12: Maccabi, Leumit and more`],
-    [`סשנים מקוונים של 30 דקות עם מעסיקים, בין 14:00 ל-20:00. ב-13.12 מסלול מדעי החיים והבריאות (מכבי, לאומית ועוד) לצד חברות טכנולוגיה והכשרה בחינם ב-AI ודאטה של InfinityLabs, וב-27.12 מסלול רב-תחומי. נרשמים באתר לכל חברה בנפרד. וגם: ב-14.12 בין 9:00 ל-13:00 ראיונות עבודה עם הפניקס בבניין 212.`, `30-minute online sessions with employers, 14:00 to 20:00. On 13.12, a life sciences and health track (Maccabi, Leumit and more) alongside tech companies and free AI and data training from InfinityLabs, and on 27.12 a multi-field track. Register on the site for each company separately. Also: on 14.12, 9:00 to 13:00, job interviews with Phoenix in building 212.`],
     // Category: formula sheets and exam aids by course.
     [`מוח ושפה: תיקיית "עזרים", 2025`, `Brain and Language: The "aids" folder, 2025`],
     [`רשתות נוירונים: טבלת סיכום, 2024 (Google Docs)`, `Neural Networks: Summary table, 2024 (Google Docs)`],

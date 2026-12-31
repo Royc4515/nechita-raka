@@ -107,11 +107,11 @@ export default {
   // הצ'אט. suggestions: השאלות המוצעות בלחיצה בפתיחת החלון (chat.js), לפי הסדר. השלוש הראשונות מוצעות גם בדף של מדריך, אחרי "מה הכי חשוב לדעת על ...". כל אחת צריכה תרגום ב-data.en.js (ui).
   chat: {
     suggestions: [
-      `איך בוחרים מסלול במדעי המוח?`,
       `מתי מתחילות הבחינות?`,
+      `מה צריך להביא לבחינה?`,
+      `איך נרשמים למועד ב'?`,
+      `איך בוחרים מסלול במדעי המוח?`,
       `איפה נמצא בניין 901?`,
-      `איך נרשמים לקורסים של המחלקה השנייה?`,
-      `למי כותבים כשיש שאלה על התוכנית?`,
     ],
   },
 
@@ -216,8 +216,8 @@ export default {
       microwaves: { he: ``, en: `` },
     },
     order: {
-      guides: [`registration`, `neuro-registration`, `neuro-tracks`, `courses`, `lecturers`, `lemida-365`, `payments`, `campus`, `bar-gate`, `gonda-building`, `campus-map`, `shuttle`, `food`, `exams`, `reserves`, `academic-vest`, `help`, `first-week`],
-      categories: [`university`, `neuro-year1-courses`, `materials`, `formula-sheets`, `wa-neuro-year1`, `wa-neuro-year2`, `wa-neuro-year3`, `wa-neuro-brainstorm`, `wa-neuro-gonda`, `food`, `food-campus-places`, `food-park100`, `food-ramat-ilan`, `perks`],
+      guides: [`exams`, `academic-vest`, `reserves`, `lemida-365`, `courses`, `lecturers`, `neuro-tracks`, `gonda-building`, `shuttle`, `campus`, `bar-gate`, `campus-map`, `food`, `registration`, `neuro-registration`, `payments`, `help`, `first-week`],
+      categories: [`materials`, `formula-sheets`, `university`, `neuro-year1-courses`, `wa-neuro-year1`, `wa-neuro-year2`, `wa-neuro-year3`, `wa-neuro-brainstorm`, `wa-neuro-gonda`, `food`, `food-campus-places`, `food-park100`, `food-ramat-ilan`, `perks`],
     },
   },
 
