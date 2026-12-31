@@ -68,9 +68,6 @@ window.SITE_EN = {
     [`סשנים מקוונים של 30 דקות, נרשמים לכל חברה בנפרד. IBI ב-15:00 (בוגרים), InfinityLabs ב-15:30 (מסלולי הכשרה לבוגרים), רפאל ב-16:00 (יש גם משרות סטודנט), מערך הדיגיטל הלאומי ב-17:00, Credito ב-17:30 (שנה ג' ובוגרים), NVIDIA ב-18:00 (משנה ב'; הדף שלה מציין הנדסת חשמל ומחשבים), התעשייה האווירית ב-19:00 (בוגרים; בלו"ז כתוב 18:30)`, `30-minute online sessions, register for each company separately. IBI at 15:00 (graduates), InfinityLabs at 15:30 (training tracks for graduates), Rafael at 16:00 (student jobs too), the National Digital Agency at 17:00, Credito at 17:30 (third year and graduates), NVIDIA at 18:00 (from second year; its page names electrical and computer engineering), Israel Aerospace Industries at 19:00 (graduates; the schedule says 18:30)`],
     [`הלו"ז וההרשמה`, `Schedule and registration`],
     // Moved from shared/data.en.js: the translations of texts only CS has (faculty PR 6g).
-    [`האקתון אבטחת סוכני AI ב-13.12, ההרשמה פתוחה`, `AI agent security hackathon on 13.12, registration is open`],
-    [`בבניין 503, בין 9:30 ל-15:00, בחינם, עם מנטורים מ-Red Hat ו-Nebius. מתאים לכל רמה: אפשר לבוא רק להתנסות של כמה שעות, או לקחת פרויקט ולעבוד עליו מתי שנוח עד 22.12, בליווי מנטורים ב-GitHub. אירוע סיום במשרדי Red Hat ב-30.12.`, `In building 503, 9:30 to 15:00, free, with mentors from Red Hat and Nebius. Any level is welcome: come just to try it for a few hours, or take a project and work on it whenever suits you until 22.12, with mentors on GitHub. A closing event at Red Hat's offices on 30.12.`],
-    [`להרשמה`, `Register`],
     [`איך מוצאים בניין וכיתה, איפה המחלקה והמזכירות, ואיך מנווטים בקמפוס הגדול.`, `How to find a building and classroom, where the department and its office are, and how to navigate the big campus.`],
     [`לאן פונים בשאלה אקדמית ולאן בבעיה טכנית.`, `Where to turn with an academic question and where with a technical problem.`],
     [`אתרי האוניברסיטה`, `University sites`],
@@ -269,9 +266,6 @@ window.SITE_EN = {
     [`לא לנקודות. "חזית המחקר במדעי המחשב" (89-390) יכול להיחשב כאחד מקורסי התוכן באנגלית שנדרשים לתואר, אבל הוא נלמד מעבר למכסת הנקודות. נרשמים אליו באשכול קורסי הבחירה, ובכל זאת צריך להשלים 10 נ"ז בקורסי בחירה בלעדיו.`, `Not for credits. "Research Frontier in Computer Science" ("חזית המחקר במדעי המחשב", 89-390) can count as one of the English-taught content courses the degree requires, but it is taken beyond the required credits. You register for it in the electives cluster, yet you still need 10 elective credits without it.`],
     [`NVIDIA בבר-אילן: הרצאה ופאנל, פתיחת מצעד החברות המובילות`, `NVIDIA at Bar-Ilan: talk and panel, opening the leading-companies series`],
     [`בניין מוזיקה 1005, אודיטוריום 001. מתואר ראשון ועד דוקטורט, מספר המקומות מוגבל`, `Music building 1005, auditorium 001. For bachelor's to PhD students, limited places`],
-    [`מפגש עם Waze ב-22.12, ועוד אירועי קריירה בדצמבר`, `Meet Waze on 22.12, and more career events in December`],
-    [`ב-22.12 ב-18:00 מפגש פתוח עם סמנכ"לית הטכנולוגיה והפיתוח של Waze, על AI, ארכיטקטורה והדרך מהקמפוס לתעשייה. לפני כן: מפגשי זרקור וקריירה מקוונים עם NVIDIA, רפאל ועוד ב-13.12 (נרשמים ב-biu-career-fair.com), וראיונות עבודה בקמפוס עם הפניקס ב-14.12.`, `On 22.12 at 18:00, an open meeting with Waze's VP of Technology and R&D, on AI, architecture and the path from campus to industry. Before that: online spotlight and career meetings with NVIDIA, Rafael and more on 13.12 (register at biu-career-fair.com), and job interviews on campus with Phoenix on 14.12.`],
-    [`להרשמה למפגש`, `Register for the meeting`],
     [`Waze בבר-אילן: מפגש 2 במצעד החברות המובילות`, `Waze at Bar-Ilan: meeting 2 of the leading-companies series`],
     [`מפגש פתוח עם סמנכ"לית הטכנולוגיה והפיתוח של Waze, על AI וארכיטקטורה. בחינם, מספר המקומות מוגבל`, `An open meeting with Waze's VP of Technology and R&D, on AI and architecture. Free, limited places`],
     // Category: formula sheets and exam aids by course.
@@ -342,5 +336,8 @@ window.SITE_EN = {
     [`שער המבחן בתכנות בטוח, תשפ"ו`, `The Secure Programming exam cover, 2026`],
     [`שער המבחן בתכנות מונחה עצמים, תשפ"ו`, `The OOP exam cover, 2026`],
     [`נוהל בחינות, מדור בחינות`, `Exam procedures, Examinations Unit`],
+    [`מלגות המחלקה: המועד האחרון להגשה הוא 1.1`, `Department scholarships: the deadline is 1.1`],
+    [`טופס אחד לכל המלגות, הפרסים ותוכניות המצוינות. רובן לשנה ב' ומעלה, ויש גם לשנה א', למשל מלגת שביט.`, `One form for all the scholarships, prizes and excellence programs. Most are for year 2 and up, and some are for year 1, like the Shavit scholarship.`],
+    [`לפרטים ולהגשה`, `Details and application`],
   ],
 };

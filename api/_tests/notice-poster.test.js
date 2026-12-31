@@ -14,13 +14,6 @@ test("every notice poster is a plain image file name that exists in shared/poste
   }
 });
 
-test("the hackathon notice carries its poster on both faculties", () => {
-  for (const faculty of Object.values(FACULTIES)) {
-    const n = loadContent(faculty).notices.find((x) => x.id === "agentic-hackathon-5787");
-    assert.equal(n && n.poster, "agentic-hackathon-5787.jpg", faculty.id);
-  }
-});
-
 test("the page renders the poster button only for a safe file name", () => {
   const html = readFileSync("web/index.html", "utf8");
   assert.match(html, /n\.poster && \/\^\[a-z0-9-\]\+\\\.\(jpg\|png\|webp\)\$\/\.test\(n\.poster\)/);

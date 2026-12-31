@@ -432,3 +432,64 @@ DESCRIPTION:למי שרשום להנחה ב-IPI ושילם מחיר מלא.
 URL:https://forms.gle/ZtUor4bqGm5ujQtK6
 TRANSP:TRANSPARENT
 END:VEVENT
+
+BEGIN:VEVENT
+UID:tomax-training-20270104@{uidDomain}
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270114
+SUMMARY:הדרכות תומקס בזום לקראת הבחינות
+DESCRIPTION:שעה אחת\, חמישה מועדים זהים. לא חובה
+ \, מספר המקומות מוגבל. הרשמה: https://tinyurl.com/tom
+ ax-biu
+URL:https://tinyurl.com/tomax-biu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ugrad-20270111@{uidDomain}
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:מועד אחרון להגשה ל-Global UGRAD: סמסטר בארה
+ "ב במימון מלא
+DESCRIPTION:כולל טיסות. לא לבעלי אזרחות אמריקנ
+ ית. פרטי התוכנית: https://il.usembassy.gov/2027-28-global-ugr
+ ad-exchange-program/
+URL:https://il.usembassy.gov/2027-28-global-ugrad-exchange-program/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:milgo-20270114@{uidDomain}
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:מועד אחרון למלגת מילגו
+DESCRIPTION:5\,000 עד 12\,480 ₪ לתואר ראשון\, לפי מצב 
+ סוציו-אקונומי\, בלי התנדבות. הגשה: https://www.c
+ ua.org.il/
+URL:https://www.cua.org.il/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:teaching-survey-20270117@{uidDomain}
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:נסגר סקר ההוראה של סמסטר א'
+DESCRIPTION:אנונימי\, על הקורסים והמרצים. לסקר: 
+ https://app.attentivity.com/barilan/IdentBarIlan.htm
+URL:https://app.attentivity.com/barilan/IdentBarIlan.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disf-20270131@{uidDomain}
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:מועד אחרון למלגת הקרן הדנית-ישראלית 
+ ללימודים בדנמרק
+DESCRIPTION:מלגות מ-50\,000 כתר דני. מגישים באתר הק
+ רן. פרטי התוכנית: https://www.disf.dk/en/foundation/
+URL:https://www.disf.dk/en/foundation/
+TRANSP:TRANSPARENT
+END:VEVENT
