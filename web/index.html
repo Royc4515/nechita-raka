@@ -71,6 +71,12 @@
 :root[data-theme="light"] { color-scheme: light; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-block-start: calc(var(--sticky-h) + 16px); }
+/* don't touch / the search box sits inside the sticky bar this padding reserves room for, so with the padding on, the
+   browser scrolled the page back at every key typed and pushed the results below the keyboard. */
+html:has(#q:focus) { scroll-padding-block-start: 0; }
+/* don't touch / the course list loads after the first letters, and its results open above the rest: scroll anchoring
+   then kept the old content in place and left the best matches above the screen. */
+html.is-searching { overflow-anchor: none; }
 body { margin: 0; min-block-size: 100dvh; background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs-body); line-height: 1.6; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
 a { color: var(--accent-text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 h1, h2, h3, p { margin: 0; }
@@ -286,6 +292,7 @@ main { padding-block: var(--s2) var(--s8); }
 .steps-progress { display: flex; align-items: center; gap: var(--s3); min-block-size: 24px; }
 .done-mascot { flex: none; block-size: 112px; margin-block-start: var(--s3); }
 .start-here { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-block-end: var(--s4); padding: var(--s2) var(--s4); border-radius: var(--r-lg); background: var(--accent-soft); color: var(--accent-text); text-decoration: none; font-size: var(--fs-meta); }
+.start-here[hidden] { display: none; }
 .start-here .mascot { flex: none; block-size: 88px; margin-block: -12px; }
 .start-here:hover strong { text-decoration: underline; }
 .my-schedule { display: flex; align-items: center; gap: var(--s3); margin-block-start: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-lg); background: var(--accent); color: var(--accent-ink); text-decoration: none; box-shadow: var(--shadow-2); }
@@ -1185,6 +1192,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     ["יום הולדת", "יומולדת", "יומהולדת", "birthday"],
     ["wifi", "וויפי", "ויפי", "אינטרנט"],
     ["אינפי", "חדוא", "חשבון אינפיניטסימלי", "calculus"],
+    ["מלגה", "מלגות", "מלגת", "scholarship", "scholarships"],
     // A missed exam is what מועד ב' and the special sitting are for.
     ["מפספסים", "פספסתי", "פספוס", "החמצתי", "מועד מיוחד", "מועד ב"],
     // The faculty's own groups (search.synonyms in faculties/<id>/faculty.js, via faculty.js).
@@ -1220,10 +1228,10 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   // A word found in the title counts most and a whole-word hit beats a partial one,
   // so "מבחן" puts the exams guide above a page that only mentions exams in passing.
   const FIELD_WEIGHT = { t: 4, k: 3, b: 1 };
-  const searchDoc = (title, keys, body, boost = 0, kind = "") => ({ t: normalize(title), k: normalize(keys), b: normalize(body), boost, kind });
+  const searchDoc = (title, keys, body, boost = 0, kind = "", past = false) => ({ t: normalize(title), k: normalize(keys), b: normalize(body), boost, kind, past });
   // Question words: they don't have to appear in a result, but "מתי" means the answer is probably a date.
   const QUESTION_WORDS = new Set(["מתי", "איפה", "איך", "מה", "למה", "כמה", "האם", "יש", "אני", "צריך", "רוצה", "אפשר", "של", "עם", "על", "את",
-    "רואים", "מוצאים", "עושים", "לעשות",
+    "רואים", "מוצאים", "עושים", "לעשות", "מתחילות",
     // How people phrase a question ("מה עושים כש...", "מישהו יודע איך..."): the intent words, not the topic.
     "כש", "כשאני", "כשיש", "אם", "ואם", "מישהו", "יודע", "יודעת", "יודעים", "בבקשה", "לגבי", "בקשר", "רוצים", "צריכים", "צריכה",
     "משהו", "זה", "הזה", "זאת", "לי", "שלי", "אותי", "קורה", "עושה", "עשיתי", "מתבצע", "אמור", "אמורים", "אפשרי", "נכון",
@@ -1299,7 +1307,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     const stems = [[token, 1]];
     // The rest must still be a real word (4 letters or more), so "מייל" is never read as מ + "ייל".
     if (token.length > 4 && HEB_PREFIXES.includes(token[0])) {
-      stems.push([token.slice(1), 0.6]);
+      // ה is almost always the article ("הבחינות"), so the word without it is nearly the word typed.
+      stems.push([token.slice(1), token[0] === "ה" ? 0.95 : 0.6]);
       if (token.length > 5 && HEB_PREFIXES.includes(token[1])) stems.push([token.slice(2), 0.5]);
     }
     const forms = [];
@@ -1341,7 +1350,8 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     }
     if (doc.t === query.phrase) score += 10;
     if (query.when && doc.kind === "event") score += 5;
-    return score + doc.boost;
+    // A date that has passed still shows, below what can still help.
+    return (score + doc.boost) * (doc.past ? 0.4 : 1);
   }
   const BIRTHDAY_WORDS = "יום הולדת יומולדת מזל טוב רועי חונך עוגה חגיגה";
   // Ranks entries ({ doc }) for what the user typed: every word, then the keyboard-layout fix, then any word.
@@ -1603,13 +1613,13 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
           (isNext || current) ? el("span", { class: "badge", text: relativeLabel(ev, today) }) : null,
           isPast ? el("span", { class: "sr-only", text: tr("(עבר)") }) : null,
           ev.guide && !isPast ? el("a", { class: "ev-guide", href: guideHref(ev.guide), text: tr("איך עושים את זה ←") }) : null,
-          ev.link && isSafeUrl(ev.link.url) && !isPast ? el("a", { class: "ev-guide", href: ev.link.url, target: "_blank", rel: "noopener noreferrer", text: `${ev.link.label} ←` }) : null));
+          ev.link && isSafeUrl(ev.link.url) && !isPast ? el("a", { class: "ev-guide", href: ev.link.url, target: "_blank", rel: "noopener noreferrer", text: `${ev.link.label} ${EN ? "→" : "←"}` }) : null));
       if (isNext) { nextNode = li; nextEvent = ev; }
       if (!isPast && !isNext) upcomingCount++;
       if (!isPast && !isNext && upcomingCount >= UPCOMING_SHOWN) li.classList.add("is-later");
       list.append(li);
       const extra = ev.kind === "birthday" ? BIRTHDAY_WORDS : "";
-      return { node: li, doc: searchDoc(ev.title, `${ev.note || ""} ${extra}`, range, 0, "event") };
+      return { node: li, doc: searchDoc(ev.title, `${ev.note || ""} ${extra}`, range, 0, "event", isPast) };
     });
     const link = $("#ics-link");
     link.href = cal.file || "./biu-5787.ics";
@@ -2227,7 +2237,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
           el("p", { class: "notice-links" },
             fold,
             n.guide ? el("a", { class: "ev-guide", href: guideHref(n.guide), text: tr("לכל הפרטים ←") }) : null,
-            n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ←` }) : null,
+            n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ${EN ? "→" : "←"}` }) : null,
             // The poster the organizers sent around (shared/posters/, copied to assets/posters/ by the build).
             n.poster && /^[a-z0-9-]+\.(jpg|png|webp)$/.test(n.poster) ? el("a", { class: "ev-guide notice-extra", href: `./assets/posters/${n.poster}`, target: "_blank", rel: "noopener", text: tr("לפוסטר האירוע ←") }) : null,
             noticeShare(n)))); });
@@ -2945,6 +2955,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       if (active !== wasActive) {
         $("#featured").hidden = active;
         $("#jump-nav").hidden = active;
+        $(".start-here").hidden = active;
         saved.render();
       }
       let total;
@@ -2979,12 +2990,15 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
           strong: ranked.list.some((e) => strongMatch(e.doc, ranked.query, ranked.mode)) });
         window.dispatchEvent(new CustomEvent("nr:search", { detail: { q: raw, results } }));
       }
-      // The strip appears when there is a lot to sift through, or when a birthday is among the results.
-      const showHits = active && (total > TOP_HITS || ranked.list.slice(0, TOP_HITS).some((e) => e.birthday));
+      // With one result there is nothing to rank; from two, the sections' order (guides first) can hide the best one.
+      const showHits = active && (total > 1 || ranked.list.slice(0, TOP_HITS).some((e) => e.birthday));
       if (showHits) renderTopHits(ranked.list);
       setHidden(topHits, !showHits);
       $("#timeline").classList.toggle("searching", active);
-      if (active && !wasActive && $("#searchbar").classList.contains("is-stuck")) window.scrollTo(0, stickySentinel.offsetTop);
+      document.documentElement.classList.toggle("is-searching", active);
+      // The results start under the search box, so typing brings the box to the top: on a phone the keyboard covers
+      // the lower half of the screen. Not for a search that came in the address: nobody is typing there.
+      if (active && !wasActive && !fromAddress) window.scrollTo(0, window.scrollY + stickySentinel.getBoundingClientRect().top);
       if (!active && wasActive) requestAnimationFrame(() => scrollTimelineTo(timelineState.nextNode));
       wasActive = active;
     }
