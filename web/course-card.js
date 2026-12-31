@@ -4,7 +4,7 @@
   (lectures, exercises...) as compact rows: day and time first, then building and teacher. Each group
   can be picked for "my schedule"; a pick that clashes with another pick says so. Exams are a small table.
 */
-import { bySoonest, clash, DAYS, hasTime, inSemester, nextMeeting, timedSlots, whenText } from "./course-time.js";
+import { bySoonest, clash, closeSittings, DAYS, hasTime, inSemester, nextMeeting, timedSlots, whenText } from "./course-time.js";
 
 const DAY_EN = { "א'": "Sun", "ב'": "Mon", "ג'": "Tue", "ד'": "Wed", "ה'": "Thu", "ו'": "Fri" };
 const KIND_HEADINGS = [
@@ -167,18 +167,21 @@ function kindSections(course, groups, ctx) {
   });
 }
 
-function examTable(course, { tr }) {
-  if (!course.exams.length) return el("p", { class: "cb-muted", text: tr("אין מועדי בחינה בקטלוג") });
+/** The exam dates, and next to them how sure they are: people plan by this table and miss the note at the top of the page. */
+function examTable(course, { helpers: { tr }, scannedAt }) {
+  if (!course.exams.length) return [el("p", { class: "cb-muted", text: tr("אין מועדי בחינה בקטלוג") })];
   const semesters = [...new Set(course.exams.map((e) => e.semester))];
   const types = [...new Set(course.exams.map((e) => e.type))];
   const cell = (sem, type) => {
     const e = course.exams.find((x) => x.semester === sem && x.type === type);
     return el("td", {}, ...(e ? [el("bdi", { dir: "ltr", class: "cb-exam-date", text: dm(e.date) }), e.hour ? el("bdi", { dir: "ltr", class: "cb-exam-hour", text: e.hour }) : null].filter(Boolean) : ["–"]));
   };
-  return el("table", { class: "cb-exams" },
+  return [el("table", { class: "cb-exams" },
     el("caption", { text: tr("מועדי בחינה ({year})", { year: course.exams[0].date.slice(0, 4) }) }),
     el("thead", {}, el("tr", {}, el("td", {}), ...types.map((t) => el("th", { scope: "col", text: tr(t) })))),
-    el("tbody", {}, ...semesters.map((sem) => el("tr", {}, el("th", { scope: "row", text: tr(sem) }), ...types.map((t) => cell(sem, t))))));
+    el("tbody", {}, ...semesters.map((sem) => el("tr", {}, el("th", { scope: "row", text: tr(sem) }), ...types.map((t) => cell(sem, t)))))),
+    closeSittings(course.exams) ? el("p", { class: "cb-warn", text: tr("⚠ שני המועדים צמודים מהרגיל, וייתכן שיש טעות בסריקה.") }) : null,
+    el("p", { class: "cb-muted", text: tr("נסרק ב-{date}, לא רשמי, והתאריכים עשויים להשתנות. את התאריך הסופי בודקים באינ-בר > לוח בחינות.", { date: scannedAt.split("-").reverse().join(".") }) })];
 }
 
 /**
@@ -232,7 +235,7 @@ function summaryLine(course, groups, ctx) {
 
 /**
  * The card. ctx: { helpers, store, now, semester, semesterIsNow, days, picked: [{ course, group }],
- * open, highlight, yearLabel, anchor (false: a second copy of the card, without the link id), onToggle(code, open) }.
+ * scannedAt, open, highlight, yearLabel, anchor (false: a second copy of the card, without the link id), onToggle(code, open) }.
  */
 export function courseCard(course, ctx) {
   const { helpers, store } = ctx;
@@ -269,7 +272,7 @@ export function courseCard(course, ctx) {
         return b;
       })() : null,
       summer ? el("p", { class: "cb-muted", text: summer === 1 ? tr("ועוד קבוצה אחת בסמסטר קיץ (בודקים באינ-בר)") : tr("ועוד {n} קבוצות בסמסטר קיץ (בודקים באינ-בר)", { n: summer }) }) : null,
-      examTable(course, helpers)));
+      ...examTable(course, ctx)));
   details.addEventListener("toggle", () => ctx.onToggle && ctx.onToggle(course.code, details.open));
   return el("div", { class: `cb-item${ctx.highlight ? " is-target" : ""}${starred ? " is-starred" : ""}` }, star, details);
 }

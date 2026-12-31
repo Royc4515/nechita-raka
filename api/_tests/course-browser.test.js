@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bySoonest, clash, currentSemester, groupsByNext, minutesUntil, nextMeeting, upcomingExams } from "../../web/course-time.js";
+import { bySoonest, clash, closeSittings, currentSemester, groupsByNext, minutesUntil, nextMeeting, upcomingExams } from "../../web/course-time.js";
 import { createStore } from "../../web/course-store.js";
 
 // Thursday 15.10.2026, 10:30 (Thursday is day 4; Sunday is 0, like ב' is Monday)
@@ -58,6 +58,16 @@ test("upcoming exams are in date order, by semester, and flag first sittings wit
   assert.equal(upcomingExams(courses, now).length, 5);
   const sameDay = upcomingExams([course("4", [ex("2027-02-17", "מועד ב'")]), course("5", [ex("2027-02-17", "מועד ב'")])], now);
   assert.deepEqual(sameDay.map((e) => e.close), ["same-day", "same-day"]);
+});
+
+test("a second sitting under a week after the first is marked as a likely scan mistake, within one semester", () => {
+  const ex = (type, date, semester = "סמסטר א'") => ({ type, date, semester });
+  assert.equal(closeSittings([ex("מועד א'", "2027-02-02"), ex("מועד ב'", "2027-02-04")]), true);
+  assert.equal(closeSittings([ex("מועד א'", "2027-01-25"), ex("מועד ב'", "2027-01-25")]), true);
+  assert.equal(closeSittings([ex("מועד א'", "2027-02-10"), ex("מועד ב'", "2027-02-03")]), true);
+  assert.equal(closeSittings([ex("מועד א'", "2027-01-21"), ex("מועד ב'", "2027-02-11")]), false);
+  assert.equal(closeSittings([ex("מועד א'", "2027-02-02"), ex("מועד ב'", "2027-02-04", "סמסטר ב'")]), false);
+  assert.equal(closeSittings([ex("מועד א'", "2027-02-02")]), false);
 });
 
 test("the store stars, picks (which also stars) and unstars (which drops picks), and survives blocked storage", () => {

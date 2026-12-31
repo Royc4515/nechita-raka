@@ -142,6 +142,8 @@ export default {
   search: {
     synonyms: [
       [`מדמ"ח`, `מדעי המחשב`, `computer science`],
+      // "דיסקרטית" is what students call מתמטיקה בדידה; the catalog never uses the word.
+      [`בדידה`, `דיסקרטית`, `discrete`],
     ],
   },
 

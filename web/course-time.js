@@ -91,6 +91,15 @@ export function whenText(next, now, { tr, dayName }) {
 }
 
 /**
+ * Whether a course's second sitting is under a week after its first (or before it). Registration for the second one
+ * closes 7 days before it, so such a pair is most likely a mistake in the scan (27-214 and 27-354, scan of 14.10.2026).
+ */
+export function closeSittings(exams) {
+  const day = (iso) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
+  return exams.some((a) => a.type === "מועד א'" && exams.some((b) => b.type === "מועד ב'" && b.semester === a.semester && day(b.date) - day(a.date) < 7));
+}
+
+/**
  * Exams on or after today (in `semester` when given), soonest first, each { course, exam, close }.
  * `close` marks a first sitting (מועד א') within 3 days of another course's first sitting: the pair a
  * student actually has to plan around. Second sittings are only a fallback, so they aren't flagged.

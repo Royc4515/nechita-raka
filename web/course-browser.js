@@ -397,6 +397,7 @@ export async function mountCourseBrowser(root, helpers) {
       helpers: { tr, en },
       store,
       now: nowFn(),
+      scannedAt: list.scannedAt,
       semester: state.semester,
       semesterIsNow: state.semester === thisSemester,
       days: state.days,
