@@ -154,6 +154,9 @@ main { padding-block: var(--s2) var(--s8); }
 .grid { display: grid; gap: var(--s3); grid-template-columns: 1fr; }
 /* Guides */
 .guide-grid { display: grid; gap: var(--s3); grid-template-columns: 1fr; }
+/* The first guides of the season, and a button for the rest (renderGuides). A search looks through all of them. */
+.guide-grid.collapsed:not(.searching) .is-later, .guide-grid.searching + .guides-all { display: none; }
+.guides-all { inline-size: 100%; margin-block-start: var(--s3); }
 .guide-card { position: relative; display: flex; flex-direction: column; gap: var(--s1); padding: var(--s4) var(--s5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; }
 .guide-card h3 { font-size: var(--fs-title); line-height: 1.4; font-weight: 600; }
 .guide-card p { color: var(--muted); font-size: var(--fs-meta); line-height: 1.5; }
@@ -680,7 +683,7 @@ footer { padding-block-end: 0; }
 .doodle { position: absolute; inset-block-start: -12px; inset-inline-start: 32px; z-index: 1; display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 8px -2px rgb(15 27 45 / 30%); font-size: 18px; line-height: 1; cursor: pointer; }
 @media (min-width: 768px) { .doodle { inset-inline-start: 20px; inset-block-start: -16px; } }
 .notices { margin-block: var(--s3) var(--s2); }
-.notices-more > summary { cursor: pointer; margin-block-end: var(--s3); color: var(--accent-text); font-weight: 700; font-size: var(--fs-meta); }
+.notices-more > summary { cursor: pointer; padding-block: 10px; /* a 44px tap target */ color: var(--accent-text); font-weight: 700; font-size: var(--fs-meta); }
 .notice { display: flex; gap: var(--s3); margin-block-end: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-inline-start: 5px solid var(--accent); background: var(--accent-soft); }
 .notice-icon { flex: none; font-size: 22px; line-height: 1.3; }
 .notice-text { flex: 1; min-inline-size: 0; }
@@ -698,6 +701,18 @@ footer { padding-block-end: 0; }
 .notice-fold { min-block-size: 44px; padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-meta); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .notice-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block-start: var(--s1, 4px); }
 .notice-links .ev-guide { margin: 0; }
+/* On a phone every notice after the first is only its title, and opens on tap (renderNotices). Two lines, not one: the
+   deadline usually ends the title. */
+.notice-row { display: block; margin-block-end: var(--s2); padding: 0; }
+.notice-row > summary { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; padding-inline: var(--s4); cursor: pointer; list-style: none; }
+.notice-row > summary::-webkit-details-marker { display: none; }
+.notice-row > summary::after { content: ""; flex: none; margin-inline-start: auto; inline-size: 16px; block-size: 16px; background: var(--accent-text); -webkit-mask: var(--icon-chevron) center / contain no-repeat; mask: var(--icon-chevron) center / contain no-repeat; rotate: -90deg; }
+.notice-row[open] > summary::after { rotate: 90deg; }
+/* don't touch / clamped, not white-space: nowrap: an unbreakable title made the whole page wider than the phone (481px of 390). */
+.notice-row .notice-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-inline-size: 0; margin-block: var(--s2); overflow: hidden; font-size: var(--fs-meta); }
+/* Open, the title wraps: it is the only place that shows the whole of it. */
+.notice-row[open] .notice-title { display: block; }
+.notice-row .notice-text { padding: 0 var(--s4) var(--s3); }
 .notice-share { margin-inline-start: auto; min-block-size: 36px; padding-block: 4px; padding-inline: var(--s3); font-size: var(--fs-meta); }
 .special { position: relative; overflow: hidden; display: flex; align-items: center; gap: var(--s3); margin-block-end: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r); border: 1px solid color-mix(in srgb, var(--sp-a) 40%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--sp-a) 14%, var(--surface)), color-mix(in srgb, var(--sp-b) 18%, var(--surface))); }
 .special.tone-quiet, .special.tone-memorial { border-color: var(--border); background: var(--surface-2); }
@@ -1722,12 +1737,31 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   }
   const guideDoc = (guide) => searchDoc(guide.title, [guide.summary, ...(guide.keywords || [])].join(" "), [...guide.steps, ...(guide.tips || [])].join(" "), 1);
   const itemDoc = (item, extra = "") => searchDoc(`${item.desc} ${item.name}`, [...(item.keywords || []), extra].join(" "), item.note);
+  // How many guides the home page shows before "all the guides". The order is the season's (content.order in faculty.js).
+  const GUIDES_SHOWN = 6;
+  function expandGuides() {
+    $("#guide-grid").classList.remove("collapsed");
+    $(".guides-all")?.remove();
+  }
   function renderGuides(data) {
     const today = getToday();
     const openNow = new Set(data.calendar.events.filter((ev) => ev.guide && isCurrent(ev, today)).map((ev) => ev.guide));
     $("#guides").hidden = data.guides.length === 0;
     $("#guides-h").append(el("span", { class: "count", "aria-hidden": "true", text: String(data.guides.length) }));
     const grid = $("#guide-grid");
+    // A guide whose dates are open now is always among the first ones, wherever it sits in the order.
+    const first = new Set([...data.guides].sort((a, b) => openNow.has(b.id) - openNow.has(a.id)).slice(0, GUIDES_SHOWN).map((g) => g.id));
+    const later = data.guides.filter((g) => !first.has(g.id));
+    if (later.length) {
+      grid.classList.add("collapsed");
+      const btn = el("button", { type: "button", class: "btn guides-all", text: tr("כל המדריכים (עוד {n})", { n: later.length }) });
+      btn.addEventListener("click", () => {
+        expandGuides();
+        // The button is gone, so the keyboard goes on from the first guide it opened.
+        grid.querySelector(".is-later")?.focus({ preventScroll: true });
+      });
+      grid.after(btn);
+    }
     return data.guides.map((guide) => {
       const card = el("a", { class: "guide-card", href: guideHref(guide.id), "data-guide": guide.id },
         el("span", { class: "guide-icon" }, iconNode(GUIDE_ICON[guide.id] || "sparkle")),
@@ -1735,6 +1769,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
         el("h3", { text: guide.title }),
         guide.summary ? el("p", {}, bidiText(guide.summary)) : null,
         el("span", { class: "guide-meta" }, ...guideMeta(guide)));
+      if (!first.has(guide.id)) card.classList.add("is-later");
       grid.append(card);
       return { node: card, doc: guideDoc(guide) };
     });
@@ -1878,8 +1913,10 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     const links = resolveLinks(guide, itemsById);
     const sources = (guide.sources || []).filter((src) => isSafeUrl(src.url));
     const shareUrl = new URL(guideHref(guide.id), location.href).href;
+    const back = el("a", { class: "back", href: "#guides" }, tr("→ כל המדריכים"));
+    back.addEventListener("click", expandGuides); // "all the guides" has to show all of them
     $("#guide-view").replaceChildren(...[
-      el("a", { class: "back", href: "#guides" }, tr("→ כל המדריכים")),
+      back,
       el("h2", { id: "guide-title", tabindex: "-1", text: guide.title }),
       guide.summary ? el("p", { class: "guide-summary" }, bidiText(guide.summary)) : null,
       guideMap(guide),
@@ -2201,11 +2238,17 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
   function renderNotices(notices, today) {
     const box = $("#notices");
     if (!box) return;
-    // The newest three in full; the rest fold under "more", so the page doesn't start with a wall of cards on a phone.
     // Opened from a shared link (/notice-<id>, data-notice on <html>): that notice comes first.
     const linked = document.documentElement.dataset.notice;
     const ordered = linked ? [...(notices || [])].sort((a, b) => (b && b.id === linked) - (a && a.id === linked)) : notices;
-    const cards = noticeBanners(ordered, today);
+    const live = (ordered || []).filter((n) => n && n.title && n.text && parseDate(n.from) <= today && today <= parseDate(n.until));
+    // On a phone: the first in full, two more as title rows. On a wider screen: the newest three in full.
+    // The rest fold under "more" either way, so the page doesn't start with a wall of cards.
+    const phone = window.matchMedia("(max-width: 639px)").matches;
+    const cards = live.map((n, i) => (phone && i > 0 ? noticeRow(n) : noticeCard(n)));
+    // On a phone the notices sit under the search box: above it, they pushed it off the first screen. A notice opened from a
+    // shared link stays on top. #jump-nav is hidden during a search and inside a guide, so the results still start right under the box.
+    if (phone && !linked) $("#jump-nav").prepend(box);
     const more = cards.slice(3);
     // replaceChildren() writes a null argument as the text "null" (unlike el()), so the fold is spread in only when there is one.
     box.replaceChildren(...cards.slice(0, 3), ...(more.length ? [el("details", { class: "notices-more" },
@@ -2227,21 +2270,23 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
     });
     return [body, btn];
   }
-  function noticeBanners(notices, today) {
-    return (notices || []).filter((n) => n && n.title && n.text && parseDate(n.from) <= today && today <= parseDate(n.until))
-      .map((n) => { const [body, fold] = noticeBody(n); return el("div", { class: fold ? "notice is-folded" : "notice", role: "status" },
-        el("span", { class: "notice-icon", "aria-hidden": "true", text: "📢" }),
-        el("div", { class: "notice-text" },
-          el("p", { class: "notice-title", text: n.title }),
-          body,
-          el("p", { class: "notice-links" },
-            fold,
-            n.guide ? el("a", { class: "ev-guide", href: guideHref(n.guide), text: tr("לכל הפרטים ←") }) : null,
-            n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ${EN ? "→" : "←"}` }) : null,
-            // The poster the organizers sent around (shared/posters/, copied to assets/posters/ by the build).
-            n.poster && /^[a-z0-9-]+\.(jpg|png|webp)$/.test(n.poster) ? el("a", { class: "ev-guide notice-extra", href: `./assets/posters/${n.poster}`, target: "_blank", rel: "noopener", text: tr("לפוסטר האירוע ←") }) : null,
-            noticeShare(n)))); });
+  function noticeCard(n) {
+    const [body, fold] = noticeBody(n);
+    return el("div", { class: fold ? "notice is-folded" : "notice", role: "status" },
+      el("span", { class: "notice-icon", "aria-hidden": "true", text: "📢" }),
+      el("div", { class: "notice-text" }, el("p", { class: "notice-title", text: n.title }), body, noticeLinks(n, fold)));
   }
+  // The same notice as one line: opening the row shows the whole text, so it needs no "read more".
+  const noticeRow = (n) => el("details", { class: "notice notice-row" },
+    el("summary", {}, el("span", { class: "notice-title", text: n.title })),
+    el("div", { class: "notice-text" }, el("p", { class: "notice-body" }, bidiText(n.text)), noticeLinks(n, null)));
+  const noticeLinks = (n, fold) => el("p", { class: "notice-links" },
+    fold,
+    n.guide ? el("a", { class: "ev-guide", href: guideHref(n.guide), text: tr("לכל הפרטים ←") }) : null,
+    n.link && isSafeUrl(n.link.url) ? el("a", { class: "ev-guide", href: n.link.url, target: "_blank", rel: "noopener noreferrer", text: `${n.link.label} ${EN ? "→" : "←"}` }) : null,
+    // The poster the organizers sent around (shared/posters/, copied to assets/posters/ by the build).
+    n.poster && /^[a-z0-9-]+\.(jpg|png|webp)$/.test(n.poster) ? el("a", { class: "ev-guide notice-extra", href: `./assets/posters/${n.poster}`, target: "_blank", rel: "noopener", text: tr("לפוסטר האירוע ←") }) : null,
+    noticeShare(n));
   // Shares /notice-<id> (its link preview carries the notice's own title, text and image) with a ready message:
   // the notice's `share` text when it has one, else 📢 title and text, then "for the details" and the link.
   // On a phone it opens the share sheet; elsewhere, or if that fails, it copies the whole message with the link.
@@ -2995,6 +3040,7 @@ body.kb .peek, body.kb .peek-bubble, body.chat-open .peek, body.chat-open .peek-
       if (showHits) renderTopHits(ranked.list);
       setHidden(topHits, !showHits);
       $("#timeline").classList.toggle("searching", active);
+      $("#guide-grid").classList.toggle("searching", active);
       document.documentElement.classList.toggle("is-searching", active);
       // The results start under the search box, so typing brings the box to the top: on a phone the keyboard covers
       // the lower half of the screen. Not for a search that came in the address: nobody is typing there.
